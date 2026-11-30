@@ -2,17 +2,17 @@
 # locales (including the ja/en hub itself) — consistent with how
 # privacy.html already operates today as one file with one shared footer
 # for both languages. See docs/adr/0018 in celestial_bastion for rationale.
-version: 5
-last_updated: "2026-10-23"
+version: 6
+last_updated: "2026-11-30"
 last_updated_display:
-  ja: "2026年10月23日"
-  en: "October 23, 2026"
-  es: "23 de octubre de 2026"
-  de: "23. Oktober 2026"
-  fr: "23 octobre 2026"
-  ko: "2026년 10월 23일"
-  pt-BR: "23 de outubro de 2026"
-  zh-Hant: "2026年10月23日"
+  ja: "2026年11月30日"
+  en: "November 30, 2026"
+  es: "30 de noviembre de 2026"
+  de: "30. November 2026"
+  fr: "30 novembre 2026"
+  ko: "2026년 11월 30일"
+  pt-BR: "30 de novembro de 2026"
+  zh-Hant: "2026年11月30日"
 # version_label / last_updated_label hold the full per-locale footer label
 # strings (including the document-name prefix already used in the ja/en
 # footer text, e.g. "プライバシーポリシー バージョン" / "Privacy Policy Version").
