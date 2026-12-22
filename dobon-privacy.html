@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー / Privacy Policy | 対戦！ドボンじゃく</title>
+<style>
+body{margin:0 auto;max-width:46rem;padding:1.5rem 1.25rem 4rem;font:1rem/1.8 system-ui,sans-serif;color:#1d2b26;background:#fff;overflow-wrap:anywhere}
+h1{font-size:1.5rem;line-height:1.4}
+h2{font-size:1.15rem;margin-top:2.25rem}
+a{color:#1f5f49}
+li{margin:.5rem 0}
+.table{overflow-x:auto}
+table{border-collapse:collapse;min-width:34rem;font-size:.92rem;line-height:1.6}
+th,td{border:1px solid #c5d1cb;padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:#eef4f0}
+section+section{border-top:1px solid #c5d1cb;margin-top:3rem;padding-top:1rem}
+</style>
+</head>
+<body>
+<nav><a href="#ja">日本語</a> / <a href="#en" lang="en">English</a></nav>
+<section id="ja">
+<h1>対戦！ドボンじゃく プライバシーポリシー</h1>
+<p>最終更新日　2026年12月22日</p>
+<p>Kenjineer Games Studio（以下「当スタジオ」）は、「対戦！ドボンじゃく」（英語名 Dobon! Memory Duel）で、次のように情報を取り扱います。ゲーム専用のアカウント登録は不要です。</p>
+<h2>端末内の設定と年齢確認</h2>
+<p>札の絵柄、BGMと効果音の音量・消音設定、広告の表示間隔を決める試合数と時刻を端末内に保存します。広告機能がある版では、年齢に合う広告設定を選ぶため、生年月日を尋ねます。回答せずに遊ぶこともできます。</p>
+<p>生年月日は端末内で判定に使い、保存も外部送信もしません。18歳未満または未回答の場合は保護設定を適用します。端末に保存するのは保護設定の要否です。広告と同意の処理には、この設定に基づく区分をGoogleのSDKに伝えます。</p>
+<h2>オンライン対戦と不正防止</h2>
+<p>オンライン対戦を選ぶと、対戦相手の決定、入室確認、ゲームの進行、切断からの復帰、不正防止のため、Cloudflareを利用する対戦サーバーと暗号化通信を行います。接続元のIPアドレスは通信に必要で、アクセス頻度の制限にはそのハッシュ値を使います。</p>
+<p>対戦サーバーでは、一時的な参加・復帰用の識別情報、招待コード、ルール、選んだ札、手番、盤面、得点、接続状況などを処理します。相手には、対戦に必要な札の履歴や得点、接続状態、みやぶるの発動、決着後のドボン札などが表示されます。端末の認証情報や、みやぶるで調べた札とその成否は相手に送りません。</p>
+<ul>
+  <li>AndroidではGoogle Play Integrityを利用します。Googleはリクエストのハッシュ、アプリの識別情報・版番号・署名、ライセンス状態、端末に関する証明情報などを処理します。対戦サーバーはGoogleの判定を使って参加の可否を確認します。</li>
+  <li>iOSではAppleのApp Attestを利用します。アプリのインストールごとに作成した鍵の識別子、証明情報、署名を用いて、正規のアプリからの要求かを確認します。秘密鍵は対戦サーバーには送られません。</li>
+</ul>
+<p>CPU戦と練習は対戦サーバーへの参加を必要としません。広告機能がある版では、オンライン対戦を選ばないときも広告や同意確認の通信が発生することがあります。</p>
+<h2>広告と同意</h2>
+<p>広告機能がある版では、Google AdMobとGoogleの同意管理機能（UMP）を使用します。広告の配信・効果測定、分析、不正防止のため、GoogleのSDKがIPアドレス、そこから推定されるおおよその地域、アプリや広告の表示・操作、クラッシュや性能に関する診断情報、端末やアプリに関する識別子などを取得し、広告配信に関わる事業者と共有する場合があります。実際の取り扱いは、端末、地域、年齢に応じた保護設定、同意内容によって異なります。</p>
+<p>必要な場合に同意画面を表示します。変更が必要な地域などでは、ホームの「設定」から「広告のプライバシー設定」を開いて選択を見直せます。広告を表示できない場合もゲームを続けられます。</p>
+<h2>外部に送信する情報</h2>
+<div class="table"><table>
+  <tr><th scope="col">送信先</th><th scope="col">送信する主な情報</th><th scope="col">目的</th></tr>
+  <tr><td>Google（AdMob、UMP）</td><td>IPアドレス、端末やアプリに関する識別子、アプリと広告の操作、診断情報、年齢に応じた保護区分、同意の状態</td><td>広告の配信と効果測定、分析、不正防止、同意の管理</td></tr>
+  <tr><td>Google（Play Integrity）</td><td>リクエストのハッシュ、アプリの識別情報・版番号・署名、ライセンス状態、端末の証明情報</td><td>正規のアプリと端末の確認（Androidのオンライン対戦）</td></tr>
+  <tr><td>Apple（App Attest）</td><td>アプリのインストールごとの鍵の証明に必要な情報</td><td>正規のアプリの確認（iOSのオンライン対戦）</td></tr>
+  <tr><td>Cloudflare（当スタジオの対戦サーバー）</td><td>IPアドレス、参加・復帰用の識別情報、端末の認証情報、対戦の操作</td><td>オンライン対戦、順位の集計、不正防止</td></tr>
+</table></div>
+<h2>保存期間と削除</h2>
+<ul>
+  <li>端末内のアプリ設定は、端末のアプリデータを消去するか、アプリを削除して消去できます。端末のバックアップから復元される場合があります。</li>
+  <li>対戦中の状態は部屋を閉じると運用中のデータから削除します。招待部屋は再戦のために残ることがあります。コードや参加資格の再利用を防ぐ短期の記録は期限後に削除します。</li>
+  <li>初めてクイック対戦の相手を検索した時点で、サーバーに記録を作成します。対戦が始まる前に検索をやめても記録は残ります。</li>
+  <li>クイック対戦では端末の認証情報を使い、匿名のプレイヤー識別子、認証情報のハッシュ、表示名、名前を変更できる日時、レート、試合数、期間別ポイント、現在のレートとポイントに到達した日時を対戦後もサーバーに保存します。マッチングと順位集計のために使い、生成した名前、動物アイコン、公開レート、ポイントと順位を他の利用者に表示します。</li>
+  <li>対戦相手やランキングには、コンピューターが操作するプレイヤーが含まれる場合があります。</li>
+  <li>これらの情報は、アプリの「設定」→「オンライン記録を削除」でいつでも削除できます。検索中・対戦中・結果の確定待ちの間は、終わってからお試しください。週間・月間ポイントは、2回前以前の期間の分を順次削除します。それ以外に自動削除の期限はなく、アプリを削除しても記録は残ります。Androidではアプリを削除すると本人確認に使う認証情報も失われるため、先に「オンライン記録を削除」を実行してください。</li>
+  <li>iOSでは端末の認証情報をキーチェーンに保存します。アプリを削除しても端末に残り、再インストール後も同じ記録を使える場合があります。</li>
+  <li>アプリから削除できない場合は、下記窓口にご相談ください。公開名だけでは本人と確認できないため、確認できる範囲で対応します。端末の認証情報は送らないでください。</li>
+  <li>iOSでは再送攻撃を防ぐため、対戦サーバーに公開鍵、検証用カウンター、直近の要求の識別情報などを保存します。最後の検証成功から90日間利用がなければ削除する設定です。アプリを削除しても、サーバー側の情報は即時には消えません。</li>
+  <li>Cloudflareのデータベースには過去30日分の復旧機能があり、削除後も復旧用データに一時的に残る場合があります。各事業者のサービス運用に伴う情報は、各社の方針に従って取り扱われます。</li>
+</ul>
+<h2>対象年齢・外部サービス・お問い合わせ</h2>
+<p>本作の対象年齢は13歳以上です。13歳未満の方の情報が当スタジオに提供されたと思われる場合は、下記窓口にご連絡ください。地域によっては保護者の同意が必要な場合があります。</p>
+<p>処理はお住まいの国や地域以外で行われる場合があります。各サービスの詳細は <a href="https://policies.google.com/privacy?hl=ja">Google</a>、<a href="https://www.apple.com/legal/privacy/jp/">Apple</a>、<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> の各方針をご覧ください。</p>
+<p>お問い合わせ、情報の開示・訂正・削除などのご相談は、Kenjineer Games Studio（<a href="mailto:contact@kenjineergames.com">contact@kenjineergames.com</a>）で受け付けます。お問い合わせの際のメールアドレスとご連絡内容は、対応と必要な記録のために使用します。パスワードや認証コードは送らないでください。内容を変更した場合は、このページに改訂日と変更後の方針を掲載します。</p>
+</section>
+<section id="en" lang="en">
+<h1>Dobon! Memory Duel Privacy Policy</h1>
+<p>Last updated: December 22, 2026</p>
+<p>Kenjineer Games Studio operates Dobon! Memory Duel (対戦！ドボンじゃく). You can play without creating a game account.</p>
+<h2>Settings and age check</h2>
+<p>The app stores your card style, volume and mute settings for music and sound effects, and the match count and time used to space ads on your device. Versions with ads ask for your date of birth to choose appropriate ad settings. You may skip this question and still play.</p>
+<p>The app checks your birth date on your device. It does not save or transmit the date. If you are under 18 or skip the question, protective settings apply. The app saves only whether protection applies and provides the corresponding age treatment to Google’s advertising and consent SDKs.</p>
+<h2>Online matches and fraud prevention</h2>
+<p>When you choose online play, the app uses encrypted connections to our match server hosted on Cloudflare. We use this service for matchmaking, room access, gameplay, reconnection and fraud prevention. Connections use your IP address. We use a hash of that address to limit request frequency.</p>
+<p>The server processes temporary entry and reconnection identifiers, invite codes, rules, card choices, turns, board state, scores and connection status. Your opponent sees information needed for play, including card history, scores, connection status, the use of Scan and the Dobon cards after the round. Your opponent does not receive your device credentials, the card you scanned or the scan result.</p>
+<ul>
+  <li>On Android, Google Play Integrity processes a request hash, app details such as package name, version and signature, licensing status and device attestation information. Our server uses Google’s verdict to decide whether to allow access.</li>
+  <li>On iOS, Apple App Attest uses a key identifier for the app installation, attestation data and signed assertions to verify requests. The match server never receives the private key.</li>
+</ul>
+<p>CPU matches and practice do not require access to the match server. Versions with ads may contact ad and consent services even if you never select online play.</p>
+<h2>Advertising and consent</h2>
+<p>Versions with ads use Google AdMob and Google’s User Messaging Platform (UMP). For advertising, measurement, analytics and fraud prevention, Google’s SDKs may collect and share information with advertising partners. This may include IP addresses, approximate location inferred from IP addresses, app and ad interactions, ad impressions, crash and performance diagnostics, and device or app identifiers. The details depend on your device, region, age treatment and consent choices.</p>
+<p>We show a consent form where required. Where available, select Settings → Ad privacy options to review your choices. You can continue to play if ads are unavailable.</p>
+<h2>Information sent from your device</h2>
+<div class="table"><table>
+  <tr><th scope="col">Recipient</th><th scope="col">Main information</th><th scope="col">Purpose</th></tr>
+  <tr><td>Google (AdMob, UMP)</td><td>IP address, device or app identifiers, app and ad interactions, diagnostics, age treatment, consent status</td><td>Advertising, measurement, analytics, fraud prevention, consent management</td></tr>
+  <tr><td>Google (Play Integrity)</td><td>Request hash, app name, version and signature, licensing status, device attestation</td><td>Verifying the app and device (online play on Android)</td></tr>
+  <tr><td>Apple (App Attest)</td><td>Information needed to attest a key for each installation</td><td>Verifying the app (online play on iOS)</td></tr>
+  <tr><td>Cloudflare (our match server)</td><td>IP address, entry and reconnection identifiers, installation credential, match actions</td><td>Online play, standings, fraud prevention</td></tr>
+</table></div>
+<h2>Retention and deletion</h2>
+<ul>
+  <li>Clear the app’s local data or delete the app to remove local settings. Device backups may restore settings.</li>
+  <li>We remove active match state when a room closes. An invite room may remain open after a match to allow a rematch. Short-lived records used to prevent code or ticket reuse are removed after expiry.</li>
+  <li>We create a record on our server when you first search for a quick match. It remains even if you cancel before a match starts.</li>
+  <li>Quick matches use an installation credential. After a match we retain a pseudonymous player ID, credential hash, generated name, the time you can next change your name, ratings, match counts, period points and the time you reached your current rating and points. We use them for matchmaking and standings. Other players can see your generated name, animal icon, public rating, points and rank.</li>
+  <li>Opponents and rankings may include computer-controlled players.</li>
+  <li>You can delete these records at any time in the app: Settings → Delete online record. If you are searching, playing or waiting for a result, try again afterwards. Weekly and monthly points older than the previous period are removed over time. Other records have no automatic expiry and remain after you uninstall the app. On Android, uninstalling also removes the credential that proves ownership, so delete your online record first.</li>
+  <li>On iOS, the installation credential is stored in the Keychain. It may remain on your device after you delete the app and let you use the same record after reinstalling.</li>
+  <li>If you cannot delete your record in the app, contact us below. A public name alone cannot prove ownership. We can only act on records we can verify. Never send device credentials.</li>
+  <li>On iOS, the server stores a public key, a verification counter and recent request identifiers to prevent replay attacks. These records are scheduled for deletion after 90 days without a successful verification. Removing the app does not immediately erase server records.</li>
+  <li>Cloudflare provides a 30-day database recovery window. Deleted records may temporarily remain in recovery data. Service providers handle their operational data under their own policies.</li>
+</ul>
+<h2>Audience, providers and contact</h2>
+<p>This game is intended for people aged 13 and older. If you believe a child under 13 has provided information to us, please contact us. Parental consent may be required in some regions.</p>
+<p>Information may be processed outside your country or region. See the privacy policies of <a href="https://policies.google.com/privacy?hl=en">Google</a>, <a href="https://www.apple.com/legal/privacy/en-ww/">Apple</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>.</p>
+<p>For privacy questions or requests to access, correct or delete information, contact Kenjineer Games Studio at <a href="mailto:contact@kenjineergames.com">contact@kenjineergames.com</a>. We use your email address and correspondence to respond and keep necessary records. Please do not send passwords or authentication codes. We will post updates and the revision date on this page.</p>
+</section>
+</body>
+</html>
