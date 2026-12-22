@@ -45,3 +45,9 @@ cruxevo-lumen-grid.html はCruxevoシリーズ第二弾の紹介ページ。ホ�
 ## 対戦！ドボンじゃく プライバシーポリシー
 
 正本はアプリ側の `dobon_concentration/docs/site/dobon-privacy.html`。修正は正本で行い、サイト直下の `dobon-privacy.html` にそのままコピーする。アプリから参照する固定URL `https://kenjineergames.com/dobon-privacy.html` を維持し、既存の多言語基盤とは分けて管理する。
+
+## 対戦！ドボンじゃく 紹介ページ
+
+`dobon-concentration.html` は開発中の『対戦！ドボンじゃく』（Dobon! Memory Duel）の紹介ページ。ホームのゲーム紹介からリンクし、基本ルール、気配とみやぶる、3つの遊び方、製品情報を掲載する。イラストはアプリの既存素材から切り出し、`assets/dobon/` にWebPで保存。配信後はホームの作品欄と紹介ページの製品情報欄にストアリンクを追加する。
+
+Cloudflare Pages の `_redirects` では専用ポリシーだけを内部書き換えし、拡張子付きの固定URLを維持する。
