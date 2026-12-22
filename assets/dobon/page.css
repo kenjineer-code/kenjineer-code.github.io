@@ -1,0 +1,24 @@
+.hero { background:#101f3b; color:#fff; }
+.hero-grid { grid-template-columns:1.1fr 1fr; gap:5%; }
+.hero .eyebrow { color:#ffda72; }
+.title-art { width:min(90%,460px); }
+.hero-message { font-size:clamp(1.5rem,3.3vw,2.65rem); }
+.lead,.modes p { color:#d2dff1; }
+.duel,.feature-grid img,.modes img { border-radius:18px; }
+.feature-grid img { width:100%; }
+.hint-section { background:#fff0c9; }
+.modes { display:grid; grid-template-columns:repeat(3,1fr); gap:32px; margin-top:36px; }
+.modes h3 { margin:20px 0 8px; font-size:1.4rem; }
+.modes .notice { font-size:.9rem; margin-top:14px; color:#ffdf8a; }
+.support-links a { color:var(--ink); }
+@media (prefers-color-scheme:dark) {
+  .hint-section { background:var(--paper); }
+}
+@media (max-width:767px) {
+  .hero-grid,.modes { grid-template-columns:1fr; gap:32px; }
+  .hero-message { font-size:clamp(1.3rem,6.6vw,2rem); }
+  .title-art { margin-inline:auto; }
+  .duel { width:min(100%,420px); justify-self:center; }
+  .lead br { display:none; }
+  h2 { font-size:clamp(1.5rem,7vw,2rem); }
+}
