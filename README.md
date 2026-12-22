@@ -41,3 +41,7 @@ cruxevo-lumen-grid.html はCruxevoシリーズ第二弾の紹介ページ。ホ�
 `cruxevo-hashi.html` はCruxevoシリーズ第三弾の紹介ページ。ホームのゲーム紹介からリンクし、両ページにGoogle Playへの導線を設置する。基本ルール、サポートモード、段階ヒント、仮置き、難易度と製品情報を掲載する。
 
 オーナー提供の日本語ゲーム画面4点と、アプリの日本語タイトル画像・アイコンを `assets/cruxevo/hashi/` に保存する。プライバシーポリシーと利用規約は既存の `/cruxevo/bridgegrid/` 配下へリンクする。
+
+## 対戦！ドボンじゃく プライバシーポリシー
+
+正本はアプリ側の `dobon_concentration/docs/site/dobon-privacy.html`。修正は正本で行い、サイト直下の `dobon-privacy.html` にそのままコピーする。アプリから参照する固定URL `https://kenjineergames.com/dobon-privacy.html` を維持し、既存の多言語基盤とは分けて管理する。
