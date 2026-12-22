@@ -45,18 +45,35 @@ section+section{border-top:1px solid #c5d1cb;margin-top:3rem;padding-top:1rem}
   <tr><td>Apple（App Attest）</td><td>アプリのインストールごとの鍵の証明に必要な情報</td><td>正規のアプリの確認（iOSのオンライン対戦）</td></tr>
   <tr><td>Cloudflare（当スタジオの対戦サーバー）</td><td>IPアドレス、参加・復帰用の識別情報、端末の認証情報、対戦の操作</td><td>オンライン対戦、順位の集計、不正防止</td></tr>
 </table></div>
-<h2>保存期間と削除</h2>
+<h2>提供先での情報の保護</h2>
+<p>利用者の情報は、上の表に記載した目的に必要な範囲で提供します。提供先には、このポリシーおよびAppleのApp Review Guidelinesが求める水準と同等以上の保護を求めます。提供先の契約、規約、公開されている方針を確認し、この水準を保てないと分かった場合は、情報の提供を停止します。</p>
+<ul>
+  <li>Cloudflareは、当スタジオの委託先として対戦サーバーのデータを処理します。</li>
+  <li>Googleは、広告に関する情報を自らも管理者として、Googleの規約とプライバシーポリシーに従って取り扱います。</li>
+  <li>AppleとGoogleは、アプリと端末の確認に関する情報を、それぞれの規約とプライバシーポリシーに従って取り扱います。</li>
+</ul>
+<h2>保存期間</h2>
 <ul>
   <li>端末内のアプリ設定は、端末のアプリデータを消去するか、アプリを削除して消去できます。端末のバックアップから復元される場合があります。</li>
   <li>対戦中の状態は部屋を閉じると運用中のデータから削除します。招待部屋は再戦のために残ることがあります。コードや参加資格の再利用を防ぐ短期の記録は期限後に削除します。</li>
   <li>初めてクイック対戦の相手を検索した時点で、サーバーに記録を作成します。対戦が始まる前に検索をやめても記録は残ります。</li>
   <li>クイック対戦では端末の認証情報を使い、匿名のプレイヤー識別子、認証情報のハッシュ、表示名、名前を変更できる日時、レート、試合数、期間別ポイント、現在のレートとポイントに到達した日時を対戦後もサーバーに保存します。マッチングと順位集計のために使い、生成した名前、動物アイコン、公開レート、ポイントと順位を他の利用者に表示します。</li>
   <li>対戦相手やランキングには、コンピューターが操作するプレイヤーが含まれる場合があります。</li>
-  <li>これらの情報は、アプリの「設定」→「オンライン記録を削除」でいつでも削除できます。検索中・対戦中・結果の確定待ちの間は、終わってからお試しください。週間・月間ポイントは、2回前以前の期間の分を順次削除します。それ以外に自動削除の期限はなく、アプリを削除しても記録は残ります。Androidではアプリを削除すると本人確認に使う認証情報も失われるため、先に「オンライン記録を削除」を実行してください。</li>
   <li>iOSでは端末の認証情報をキーチェーンに保存します。アプリを削除しても端末に残り、再インストール後も同じ記録を使える場合があります。</li>
-  <li>アプリから削除できない場合は、下記窓口にご相談ください。公開名だけでは本人と確認できないため、確認できる範囲で対応します。端末の認証情報は送らないでください。</li>
   <li>iOSでは再送攻撃を防ぐため、対戦サーバーに公開鍵、検証用カウンター、直近の要求の識別情報などを保存します。最後の検証成功から90日間利用がなければ削除する設定です。アプリを削除しても、サーバー側の情報は即時には消えません。</li>
   <li>Cloudflareのデータベースには過去30日分の復旧機能があり、削除後も復旧用データに一時的に残る場合があります。各事業者のサービス運用に伴う情報は、各社の方針に従って取り扱われます。</li>
+</ul>
+<h2 id="delete">「対戦！ドボンじゃく」のオンライン記録を削除する方法</h2>
+<ol>
+  <li>アプリのホームで「設定」を開きます。</li>
+  <li>「オンライン記録を削除」を選びます。</li>
+  <li>確認画面で削除を確定します。</li>
+</ol>
+<ul>
+  <li>プレイヤー識別子、認証情報のハッシュ、表示名、レート、試合数、ポイント、順位に関する記録を、運用中のデータからすぐに削除します。元には戻せません。検索中・対戦中・結果の確定待ちの間は、終わってからお試しください。</li>
+  <li>Cloudflareの復旧用データには、最大30日間残る場合があります。iOSの不正防止用の記録は、上の「保存期間」に記載した期限で削除します。</li>
+  <li>週間・月間ポイントは、2回前以前の期間の分を順次削除します。それ以外の記録に自動削除の期限はなく、アプリを削除しても残ります。Androidではアプリを削除すると本人確認に使う認証情報も失われるため、先に上の手順で記録を削除してください。</li>
+  <li>アプリから削除できない場合は、<a href="mailto:contact@kenjineergames.com">contact@kenjineergames.com</a> に削除を依頼できます。ゲーム名、表示名、おおよそのレート、最後に遊んだ日をお知らせください。ご本人の記録と確認できない場合は、削除できないことがあります。端末の認証情報やパスワードは送らないでください。</li>
 </ul>
 <h2>対象年齢・外部サービス・お問い合わせ</h2>
 <p>本作の対象年齢は13歳以上です。13歳未満の方の情報が当スタジオに提供されたと思われる場合は、下記窓口にご連絡ください。地域によっては保護者の同意が必要な場合があります。</p>
@@ -89,18 +106,35 @@ section+section{border-top:1px solid #c5d1cb;margin-top:3rem;padding-top:1rem}
   <tr><td>Apple (App Attest)</td><td>Information needed to attest a key for each installation</td><td>Verifying the app (online play on iOS)</td></tr>
   <tr><td>Cloudflare (our match server)</td><td>IP address, entry and reconnection identifiers, installation credential, match actions</td><td>Online play, standings, fraud prevention</td></tr>
 </table></div>
-<h2>Retention and deletion</h2>
+<h2>How recipients protect information</h2>
+<p>We share user information only as needed for the purposes listed in the table above. We require recipients to give it the same or equal protection as this policy and Apple’s App Review Guidelines require. We review their contracts, terms and published policies, and we will stop sharing information with any recipient we find does not meet this standard.</p>
+<ul>
+  <li>Cloudflare processes match server data on our behalf.</li>
+  <li>Google also acts as a controller of advertising information and handles it under its own terms and privacy policy.</li>
+  <li>Apple and Google handle app and device verification information under their own terms and privacy policies.</li>
+</ul>
+<h2>Retention</h2>
 <ul>
   <li>Clear the app’s local data or delete the app to remove local settings. Device backups may restore settings.</li>
   <li>We remove active match state when a room closes. An invite room may remain open after a match to allow a rematch. Short-lived records used to prevent code or ticket reuse are removed after expiry.</li>
   <li>We create a record on our server when you first search for a quick match. It remains even if you cancel before a match starts.</li>
   <li>Quick matches use an installation credential. After a match we retain a pseudonymous player ID, credential hash, generated name, the time you can next change your name, ratings, match counts, period points and the time you reached your current rating and points. We use them for matchmaking and standings. Other players can see your generated name, animal icon, public rating, points and rank.</li>
   <li>Opponents and rankings may include computer-controlled players.</li>
-  <li>You can delete these records at any time in the app: Settings → Delete online record. If you are searching, playing or waiting for a result, try again afterwards. Weekly and monthly points older than the previous period are removed over time. Other records have no automatic expiry and remain after you uninstall the app. On Android, uninstalling also removes the credential that proves ownership, so delete your online record first.</li>
   <li>On iOS, the installation credential is stored in the Keychain. It may remain on your device after you delete the app and let you use the same record after reinstalling.</li>
-  <li>If you cannot delete your record in the app, contact us below. A public name alone cannot prove ownership. We can only act on records we can verify. Never send device credentials.</li>
   <li>On iOS, the server stores a public key, a verification counter and recent request identifiers to prevent replay attacks. These records are scheduled for deletion after 90 days without a successful verification. Removing the app does not immediately erase server records.</li>
   <li>Cloudflare provides a 30-day database recovery window. Deleted records may temporarily remain in recovery data. Service providers handle their operational data under their own policies.</li>
+</ul>
+<h2 id="delete-en">How to delete your Dobon! Memory Duel online record</h2>
+<ol>
+  <li>Open Settings from the app’s home screen.</li>
+  <li>Select “Delete online record”.</li>
+  <li>Confirm the deletion.</li>
+</ol>
+<ul>
+  <li>We immediately remove your player ID, credential hash, display name, ratings, match counts, points and ranking records from active data. This cannot be undone. If you are searching, playing or waiting for a result, try again afterwards.</li>
+  <li>Copies may remain in Cloudflare’s recovery data for up to 30 days. On iOS, fraud prevention records are deleted on the schedule described under Retention.</li>
+  <li>Weekly and monthly points older than the previous period are removed over time. Other records have no automatic expiry and remain after you uninstall the app. On Android, uninstalling also removes the credential that proves ownership, so delete your record with the steps above first.</li>
+  <li>If you cannot delete your record in the app, you can request deletion by email at <a href="mailto:contact@kenjineergames.com">contact@kenjineergames.com</a>. Include the game’s name, your display name, your approximate rating and the date you last played. We may be unable to delete a record if we cannot verify that it is yours. Do not send device credentials or passwords.</li>
 </ul>
 <h2>Audience, providers and contact</h2>
 <p>This game is intended for people aged 13 and older. If you believe a child under 13 has provided information to us, please contact us. Parental consent may be required in some regions.</p>
