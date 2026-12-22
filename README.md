@@ -51,3 +51,5 @@ cruxevo-lumen-grid.html はCruxevoシリーズ第二弾の紹介ページ。ホ�
 `dobon-concentration.html` は開発中の『対戦！ドボンじゃく』（Dobon! Memory Duel）の紹介ページ。ホームのゲーム紹介からリンクし、基本ルール、気配とみやぶる、3つの遊び方、製品情報を掲載する。イラストはアプリの既存素材から切り出し、`assets/dobon/` にWebPで保存。配信後はホームの作品欄と紹介ページの製品情報欄にストアリンクを追加する。
 
 Cloudflare Pages の `functions/dobon-privacy.html.js` は専用ポリシーだけを内部で読み出し、拡張子付きの固定URLを維持する。
+
+ゲーム画面はAndroid内部テスト版（1.0.10、ビルド19）をエミュレーターで撮影し、OSの上下のバーを除いて `assets/dobon/screens/` に保存。ホーム、CPU対戦、練習中の強い気配・見破り成功・ドボン、レートランキングの6枚を掲載する。
