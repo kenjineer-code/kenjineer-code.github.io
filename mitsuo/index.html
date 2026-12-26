@@ -1994,7 +1994,7 @@ function housePad(i = G.mode === 'ed' ? 4 : SV.h) { return PADS.find(p => p.hs =
 function park() { const p = housePad(); place(p.s + 1.5); CAR.d = -3; CAR.v = 0; }
 function wxSet() { WX.mode = SKY_[SV.sky].m; WX.on = WX.mode > 2; WX.rain = WX.on ? 1 : 0; WX.storm = SV.sky === 5 ? 1 : 0; }
 function startDay() {
-  G.endless = 0; G.mode = 'play'; G.job = 0; G.jq = null; G.jc = G.jm = 0; G.money = 0; G.res = []; G.lv = Math.min(6, 1 + lv('crane') + (dif() / 2 | 0)); G.sen = 0; G.combo = 0; G.kills = 0; G.lz = -1; TH.length = CR.length = BW.length = SW.length = FLY.length = EV.length = 0; ME.on = 0; G.gi = null; G.J = null; G.boss = null; G.st = null; G.stop = 0; CTL.n = 0; CTL.g = CTL.k = 1; fumi0(); G.sil = 0; ME.sh = 0; ME.duel = null; UI.boss(null);
+  G.endless = 0; G.mode = 'play'; G.job = 0; G.jq = null; G.jc = G.jm = 0; G.money = 0; G.res = []; G.lv = Math.min(6, 1 + lv('crane') + (dif() / 2 | 0)); G.sen = 0; G.combo = 0; G.kills = 0; G.lz = -1; TH.length = CR.length = BW.length = SW.length = FLY.length = EV.length = 0; ME.on = 0; G.gi = null; G.J = null; G.boss = null; G.st = null; G.stop = 0; CTL.g = CTL.k = 1; fumi0(); G.sil = 0; ME.sh = 0; ME.duel = null; UI.boss(null);
   UI.nod(0); G.clk = 10; G.end = 19; G.brk = 0; G.slp = clamp(SV.fat * .35, 0, 60); G.nod = 0; G.bat = 1; G.chg = G.fk = G.fh = 0; G.nt = 9; G.jz = 0; copDay(); G.vl = 0; G.shell = null; G.crash = 0; G.cost = 0; G.lsh = null; G.nob = 0; G.asked = 0; G.f0 = SV.fat; G.q = 0; season(); park(); G.gr = 0; heatInit(); G.tod = 10; wxSet(); G.pk = 1; G.hx = null; G.fv = 0; G.ot = 0; G.clips = []; G.shots = {}; G.sce = 0; G.sun = 0; G.scImg = null; G.snap = null; G.dia = []; G.ec = 10; G.fix = 0; G.app = 0; G.gr = 0; G.idl = 0; G.yl = G.yf = 0; phase('cruise'); G.wait = clamp(gapS() * .6, 9, 22); CAM.sub = 1; CAM.aT = 11; { const W = SKY_[SV.sky]; UI.big('出勤', W.g ? W.n + 'でも、自由な働き方' : (hol() ? '休日。注文は、わりと鳴る' : '平日。昼と夜のほかは、のんびり')); if (skyTx()) UI.toast(W.n + '：' + skyTx()); } }
 // 休憩を返上した一時間と、残業の二時間だけ、海が荒れる
 const fever = () => !!G.hx && G.clk >= G.hx[0] && G.clk < G.hx[1];
@@ -3237,25 +3237,23 @@ more({
 
 // ==== 69zz_ctl.js
 // ───────── 操作は三つ。止まる・目を覚ます・ぶちかます。速さは全自動 ─────────
-const CTL = { g: 1, k: 1, n: 0 }; // ボタンの押しっぱなし見張り
+const CTL = { g: 1, k: 1 }; // ボタンの押しっぱなし見張り
 const rollOK = () => G.ph === 'cruise' || G.ph === 'ring'; // 止まれるのは、依頼を受けていない間だけ
 function goStop(v, q) { if (G.stop === v) return; G.stop = v; if (q) return; SND.mash(v ? 3 : 9); if (v) { SND.skid(); UI.call('停止。地蔵になる'); } else UI.call('発進。のんびり流す'); }
 function ctl() {
   const g = IN.u + IN.th + IN.ua, k = IN.dn + IN.br + IN.ba; if (g > .5) { if (!CTL.g && !(G.st && G.st.on) && !UI.on()) { if (rollOK()) goStop(G.stop ? 0 : 1); else if (juNo()) { } else if (G.J) UI.call('配達中は、止まれない'); } CTL.g = 1; } else if (g < .3) CTL.g = 0;
   if (k > .5) { if (!CTL.k && /^(cruise|rush|run)$/.test(G.ph) && !UI.on()) kakusei(); CTL.k = 1; } else if (k < .3) CTL.k = 0; UI.ctl();
 }
-// 眠気覚まし。良い子は、まねしないでください
+// 眠気覚まし。効くのは、よろけている間だけ。良い子は、まねしないでください
 function kakusei() {
-  const hot = G.ph === 'run'; if (G.nod > 0) { G.nod = 0; UI.nod(0); G.nt = rnd(7, 12); G.slp = Math.max(0, G.slp - 5); CTL.n = G.time + 5; SND.splat(); SND.punch(1); G.shake = .8; G.flash = Math.max(G.flash, .15); G.yl = G.yf = 0; yell('kaku', 1); UI.call(hot ? '立て直した！ 料理は、無傷' : '目が、覚めた'); dia('人には見せられない方法で、目を覚ました'); return; }
-  if (G.time < CTL.n) { if (G.time > (CTL.m || 0)) { CTL.m = G.time + 2; UI.call(pick(['まだ、効いている', '連続使用は、体が持たない', 'さっきのが、まだ痛い'])); } return; }
-  CTL.n = G.time + 14; if (G.slp < 20) { UI.call(pick(['眠くない。やり損だった', 'もう起きている。痛いだけだった'])); SV.fat = Math.min(100, SV.fat + .5); } else { G.nt = Math.max(G.nt || 0, 11); SV.fat = Math.min(100, SV.fat + 1); UI.call('先に、目を覚ました。しばらく、よろけない　疲れ +1'); } SND.splat(); G.shake = Math.max(G.shake, .5); G.yl = G.yf = 0; yell('kaku', 1);
+  if (!(G.nod > 0)) return; const hot = G.ph === 'run'; G.nod = 0; UI.nod(0); G.nt = rnd(7, 12); G.slp = Math.max(0, G.slp - 5); SND.splat(); SND.punch(1); G.shake = .8; G.flash = Math.max(G.flash, .15); G.yl = G.yf = 0; yell('kaku', 1); UI.call(hot ? '立て直した！ 料理は、無傷' : '目が、覚めた'); dia('人には見せられない方法で、目を覚ました');
 }
 more({
   kaku: ['目の下のクマを\n素手で、仕留めたァ！', '羊を数えた！\n全部、さばいたァ！', '目玉を取り出して\n水洗いして、戻した！', 'まぶたを洗濯ばさみで\n額に、留めたァ！', '脳みそを裏返して\n天日に干した！ ふかふかだ！', '自分の魂を口から出して\n往復ビンタしてやった！', '背骨を一本ずつ鳴らした！\nドレミの、順に！', '頭のネジを締めた！\n……一本、余ったぞ！', '首を一回転させた！\n後ろまで、よく見える！', '心臓を裏拳で叩いて\n再起動したァ！', '舌を蝶結びにした！\nほろけない！', '睡魔を捕まえて、鍋にした！\n灰汁が、すごい！', '頭のふたを開けて\n換気した！ 五分だけ！', '肋骨を一本借りて\n自分の頭を叩いた！ いい音だ！', '血のかわりに\nエナドリを流してみた！', 'まぶたの裏に\n家賃の請求書を、縫いつけた！', '昨日の自分を殴りに行って\n戻ってきた！', '鼻毛を全部、束ねて抜いた！\n綱引きの、要領で！', '枕と縁を切った！\n中身が、出た！', '指を全部ほどいて\n結びなおした！ 一本、多い！', '三つ目の目が開いた！\n……ペンで描いたやつだ！', '自分の耳元で\n自分の断末魔を、再生した！', '胃袋を裏返した！\n先週のレシートが、出てきた！', '夢の中の俺を\n夢の中に、埋めてきた！', '魂に、値引きシールを貼った！\n怖くて、起きた！', '膝の皿を\nシンバルみたいに鳴らした！', '走馬灯を見た！\n広告が、長かった！', '影を踏んで、はがした！\nすごい悲鳴で、起きた！', '影だけ先に寝かせた！\n俺は、起きる！', 'つむじを逆に巻いた！\n記憶も、少し巻き戻った！']
 });
 FIT.push([() => SKY_[SV.sky].m < 3 && G.clk < 17.5, '天日に干した', '影を踏んで', '影だけ先に']);
 Object.assign(UIX, {
-  ctl() { if (!this.p) return; const p = G.ph, a = p === 'ring' ? '断る' : p === 'cook' ? '受けキャン' : '眠気覚まし', jq = p === 'run' && G.jq && !G.jq.st, b = jq ? '数珠を断る' : G.stop ? '発進' : '停止', n = G.nod > 0 ? 1 : 0, d = rollOK() || jq ? 0 : 1, c = p === 'get' && G.J && G.J.rs && G.J.rs.length > 1 ? 'これで出発' : '攻撃', K = a + b + n + d + c; if (K === this.ck) return; this.ck = K; const B_ = this.p.querySelector('[data-b]'), U = this.p.querySelector('[data-u]'); B_.firstChild.textContent = a; U.firstChild.textContent = b; { const A_ = this.p.querySelector('[data-k]'); A_.firstChild.textContent = c; A_.classList.toggle('dc', c !== '攻撃'); } B_.classList.toggle('hot', !!n); U.classList.toggle('go', !!G.stop); U.classList.toggle('dim', !!d); }
+  ctl() { if (!this.p) return; const p = G.ph, a = p === 'ring' ? '断る' : p === 'cook' ? '受けキャン' : '眠気覚まし', jq = p === 'run' && G.jq && !G.jq.st, b = jq ? '数珠を断る' : G.stop ? '発進' : '停止', n = G.nod > 0 ? 1 : 0, d = rollOK() || jq ? 0 : 1, c = p === 'get' && G.J && G.J.rs && G.J.rs.length > 1 ? 'これで出発' : '攻撃', e = a === '眠気覚まし' && !n, K = a + b + n + d + c + e; if (K === this.ck) return; this.ck = K; const B_ = this.p.querySelector('[data-b]'), U = this.p.querySelector('[data-u]'); B_.firstChild.textContent = a; U.firstChild.textContent = b; { const A_ = this.p.querySelector('[data-k]'); A_.firstChild.textContent = c; A_.classList.toggle('dc', c !== '攻撃'); } B_.classList.toggle('hot', !!n); B_.classList.toggle('dim', e); U.classList.toggle('go', !!G.stop); U.classList.toggle('dim', !!d); }
 });
 // ───────── 地蔵の、心の声。[いつ, 重み, 言葉] ─────────
 const rainy = () => SKY_[SV.sky].m === 3, snowy = () => SKY_[SV.sky].m === 4;
