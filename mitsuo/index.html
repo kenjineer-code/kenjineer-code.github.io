@@ -3121,6 +3121,7 @@ function cboD(t, y, o) {
 }
 // ── それぞれの出来事に、ひとこと ──
 more({
+  gyMe: ['逆走じゃない！\n近道だ！', 'お前らが全員、\n逆走してるんだよ！', '免許は持ってる！\nいまは、読んでない！', '右も左も！\n時給は同じ、ゼロ円だ！', '通報するな！\n注文しろ！', '反対車線のほうが！\n空いてるんだよ！', 'アプリの矢印に\n車線は、書いてない！', '目が合った！\n全員と、目が合う！'],
   cboTi: ['取調室が！\n取調室のまま、来たァ！', '「署まで来い」じゃなくて\n署が来るのかよ！', '机ごと走るな！\n書類が飛ぶぞ！'], cboT: ['黙秘します！\n丼は、投げますけど！', 'カツ丼は！\n運ぶほうが、専門だ！', '母さんは泣いてない！\n昼寝中だ！', '自供する！\n腹が、減ってる！'],
   cboGi: ['合体した！？\n予算は！ 予算は合体したのか！', 'パトカー五台分の\n残業代が、立ってる！', '署長！ その足、\n車検は通るのか！'], cboG: ['解散！\n合体は、各自の自腹で！', '五台まとめて、\n駐車違反だァ！', '変形より先に\n報酬体系を、変えろ！', '署長ォ！\n決裁印は、着払いで送る！'],
   cboSi: ['警察署が、飛んでる！\n住民票は、どこで取るんだ！', '空から出頭命令！？\n玄関が、高すぎるだろ！', '固定資産税！\n空中でも、かかるのか！'], cboS: ['落ちろ！ 免許更新の\n講習ビデオごと、落ちろォ！', '受付時間は、終了だ！\nこっちの都合でな！', '建物は、地面にいろ！\n俺だって、地に足つけたい！', '税金で浮いて、\n出前で沈んだな！'],
@@ -3148,7 +3149,7 @@ const STARS = [12, 30, 50, 70, 88], star = () => { const w = G.want || 0; let n 
 const FINE = [0, 3000, 7000, 15000, 28000, 45000], fine = () => Math.round(FINE[star()] * (.35 + V_().t * .22) / 100) * 100;
 const SDMG = { bowl: 1, ram: 1, bite: 1, taru: 1, swat: 2, gun: 1, can: 4, cbo: 3, gate: 3 }, hotP = () => G.ph === 'rush' || G.ph === 'run';
 const STN = ['', '見張られている', '追われている', '本気を、出された', '特殊部隊、出動', '国をあげて、追われている'];
-function copDay() { G.vh = hpMax(); G.vi = 0; G.want = 0; G.cpT = 6; G.cgT = 14; G.chT = 3; G.stN = 0; G.oncT = 0; G.dwn = 0; G.peace = 0; G.wmT = 8; G.cbT = 14; G.cbN = 0; G.aid = null; G.adT = 12; }
+function copDay() { G.vh = hpMax(); G.vi = 0; G.want = 0; G.gy = G.gyT = 0; G.cpT = 6; G.cgT = 14; G.chT = 3; G.stN = 0; G.oncT = 0; G.dwn = 0; G.peace = 0; G.wmT = 8; G.cbT = 14; G.cbN = 0; G.aid = null; G.adT = 12; }
 // 罪を重ねる
 function crime(n, why) { if (G.peace) { if (why) UI.call(why.replace(/。?手配が上がった|。手配が上がる/, '') + '。警察は、もう来ない'); return; } const a = star(); G.want = Math.min(100, (G.want || 0) + n); if (why) UI.call(why); const b = star(); if (b > a) { G.cpT = Math.min(G.cpT, 3); if (b > 3) G.chT = Math.min(G.chT, 4); if (b > G.stN) { G.stN = b; later(.5, () => { if (G.mode !== 'play') return; UI.toast('手配 ' + '★'.repeat(b) + '　' + STN[b]); SND.siren(); G.yl = G.yf = 0; yell('star' + b, 1); if (b > 3) shot('star', 30, '手配が、星' + b + 'つになった'); }); } } }
 const CRIME = { onc: 7, gate: 11, pat: 3.5, shiro: 3.5, swat: 3, heli: 5 };
@@ -3183,8 +3184,16 @@ function cannon(t, r) {
   if (t.fd || G.sil || t.dead) return; if (r < 165 && !t.wn) { t.wn = 1; UI.call('戦車だ！ 撃たれる前に、つぶせ！'); G.yl = G.yf = 0; yell('tankV', 1); } if (r < 46) { t.fd = 1; t.fl = 1; SND.boom(3); G.flash = Math.max(G.flash, .35); const q = W3(t.s - 5, 0, 1.8); burst(...q, 60, 22, [3, 1.8, .6], 1); G.shell = { t: 0, a: [r - 5, 0] }; later(.32, () => { G.shell = null; if (!hotP()) return; hurt(12, 'can', .55); SND.crash(); burst(...W3(CAR.s + 2, CAR.d, 1.2), 90, 20, [3, 1.4, .4], 1); if (G.vh > 0) UI.big('主砲', '出前に、撃つものではない', 1); }); }
 }
 const copX = s => (1 + dif() * .2) * (1 + lv('crane') * .12) * (s > 3 ? 1.45 : s > 2 ? 1.2 : 1), copN = () => TH.filter(t => (t.k === 'pat' || t.k === 'swat' || t.k === 'shiro' && t.bk) && !t.dead).length;
+// 反対車線を走っている間は、少しずつ罪が重なる
+const GYK = .4, gyOn = () => G.mode === 'play' && /^(rush|run|cruise|ring)$/.test(G.ph) && !UI.on() && !G.st && CAR.v > 3 && CAR.d > .6;
+function gyStep(dt) {
+  if (!gyOn()) { G.gy = 0; return; } G.gy = (G.gy || 0) + dt; if (G.peace || G.gy < .4) return; crime(GYK * dt);
+  if (G.gy > 1 && G.time > (G.gyT || 0)) { G.gyT = G.time + 22; UI.call(pick(['逆走中。手配が、じわじわ上がる', '反対車線だ。だれかが、通報している', '対向車の全員が、証人になった'])); later(.5, () => { if (G.mode !== 'play') return; if (hotP()) { if (G.time > (G.yf || 0)) { G.yl = 0; yell('gyMe', 0, 1); } } else UI.mut(pick(GYMU)); }); }
+}
+const GYMU = ['こっちが反対車線なら、向こうも反対車線だ', '海外なら、合っている。海外なら', '右側通行は、歩行者のころの癖だ', 'みんな、こっちへ来る。人気者になった気分だ'];
 function copStep(dt) {
-  if (G.vf) G.vf = Math.max(0, G.vf - dt * 2); if (!G.want) return; const p = G.ph; if (!UI.on() && (p === 'cruise' || p === 'ring')) G.want = Math.max(0, G.want - dt * (G.jz > .6 ? 3.2 : .95)); { const s = star(); if (s < G.stN) { G.stN = s; if (!s) { UI.toast('ほとぼりが、冷めた。手配なし'); G.wmT = 40; wmu('w0'); } } } if (p === 'cruise' && star() && (G.wmT -= dt) < 0) { G.wmT = rnd(16, 26); wmu(G.jz > .6 ? 'wj' : 'wt'); } if (hotP()) cboStep(dt);
+  gyStep(dt);
+  if (G.vf) G.vf = Math.max(0, G.vf - dt * 2); if (!G.want) return; const p = G.ph; if (!UI.on() && (p === 'cruise' || p === 'ring') && !G.gy) G.want = Math.max(0, G.want - dt * (G.jz > .6 ? 3.2 : .95)); { const s = star(); if (s < G.stN) { G.stN = s; if (!s) { UI.toast('ほとぼりが、冷めた。手配なし'); G.wmT = 40; wmu('w0'); } } } if (p === 'cruise' && star() && (G.wmT -= dt) < 0) { G.wmT = rnd(16, 26); wmu(G.jz > .6 ? 'wj' : 'wt'); } if (hotP()) cboStep(dt);
   if (G.peace || !hotP() || G.st || G.sil || G.nod > 0 && p !== 'run') return; const s = star(), rem = G.goal - CAR.s; if (!s || rem < 260) return;
   if ((G.cpT -= dt) < 0) { G.cpT = [0, 20, 15, 12, 9.5, 8][s] * rnd(.85, 1.2); const room = [0, 1, 2, 3, 3, 4][s] - copN(); for (let i = 0; i < Math.min(room, s > 2 ? 2 : 1); i++) { const k = s > 3 && (i === 0 || s > 4) ? 'swat' : Math.random() < .3 ? 'shiro' : 'pat', m = i % 2 ? 2.5 : -2.6, H = Math.round((KD_[k].hp + s * (k === 'swat' ? 6 : 4)) * copX(s)); NB = TH.length; addT(k, CAR.s - 42 - i * 8, m, { rel: -42 - i * 8, tr: 8, td: m, hp: H, mh: H, c: [.95, .95, .95] }); if (!i) ann(k === 'swat' ? '特殊部隊の車両が、後ろから来る！' : k === 'shiro' ? '後ろに、白バイ！ 目を合わせるな！' : '後ろから、パトカー！', () => SND.siren()); } }
   if (rem > 470 && (G.cgT -= dt) < 0 && !G.boss && !cboOn()) { const e = CAR.s + 340; if (!TH.some(t => t.k === 'gate' && !t.dead) && !G.evt.some(q => q.k === 'gate' && !q.on && Math.abs(q.s - e) < 260)) { G.cgT = [0, 44, 30, 22, 17, 13][s] * rnd(.85, 1.2); G.evt.push({ s: e, k: 'gate' }); } }
