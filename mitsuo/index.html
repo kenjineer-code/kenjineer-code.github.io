@@ -2310,7 +2310,7 @@ const CH = t => KD_[t.k] && KD_[t.k].ch;
 const dif = () => Math.min(6, Math.floor(V_().t) + Math.min(2, (SV.cyc - 1) / 2 | 0) + (SV.days > 3 ? 1 : 0));
 const HOT = { rush: 1, park: 1, melee: 1, cook: 1, get: 1, run: 1, arrive: 1, door: 1 };
 const W3 = (s, d, y = 0, P) => { const a = at(s, undefined, P); return [a.x - a.tz * d, a.h + y, a.z + a.tx * d]; };
-function phase(p) { if (G.fix) { G.fix = 0; UI.wait(null); } G.ph = p; G.pt = 0; G.hot = HOT[p] ? 1 : 0; CAM.e0 = [CAM.eye.slice(), CAM.at.slice()]; CAM.bl = 1; CAM.lm = -1; TA.hush(0); if (p === 'rush') { TA.play('s1', 0, .15); TA.tInt = 2.5; TA.inten = 2; } if (p === 'melee') { TA.play('boss', 0, .15); TA.tInt = 2.6; TA.inten = 2; } if (p === 'run') { TA.play(G.J.boss ? 'final' : G.job % 2 ? 's4' : 's1', G.job % 2 ? 0 : 2, .15); TA.tInt = 2.6; TA.inten = 2; } if (p === 'cruise' || p === 'end') TA.play(null, 0, .8); UI.phase(); }
+function phase(p) { if (G.fix) { G.fix = 0; UI.wait(null); } G.ph = p; G.pt = 0; latSet(p); G.hot = HOT[p] ? 1 : 0; CAM.e0 = [CAM.eye.slice(), CAM.at.slice()]; CAM.bl = 1; CAM.lm = -1; TA.hush(0); if (p === 'rush') { TA.play('s1', 0, .15); TA.tInt = 2.5; TA.inten = 2; } if (p === 'melee') { TA.play('boss', 0, .15); TA.tInt = 2.6; TA.inten = 2; } if (p === 'run') { TA.play(G.J.boss ? 'final' : G.job % 2 ? 's4' : 's1', G.job % 2 ? 0 : 2, .15); TA.tInt = 2.6; TA.inten = 2; } if (p === 'cruise' || p === 'end') TA.play(null, 0, .8); UI.phase(); }
 function place(s) { startPath(s); CAR.d = -1.75; CAR.psi = 0; CAR.v = 12; CAM.snap = 1; CAM.rs = null; segs(CAR.s, 1); const p = at(CAR.s); CAR.p = p; CAR.x = p.x; CAR.z = p.z; terrain(p.x, p.z, 1); G.z = zoneOf(CAR.s); G.lz = -1; }
 function initLife() {
   for (let i = 0; i < 40 && YAC.length < 12; i++) { const x = 380 + (i * 173) % 1250, z = 800 + (i * 97) % 520; if (wet(x, z) > .95 && Math.abs(loc(x, z, {}).d) > 45) YAC.push({ x, z, d: i * 67 % 260, k: .8 + (i % 3) * .3, c: hex(['#f6f0e2', '#e8604a', '#f0c84a', '#7fb8d0'][i % 4]) }); }
@@ -2351,16 +2351,22 @@ function spawner() {
 const tpos = t => t.k === 'bw' ? [t.x, t.y, t.z] : W3(t.s, t.d, t.h ? t.h : t.k === 'dump' ? 4 : t.k === 'gate' ? 1.6 : t.k === 'truck' ? 1.8 : 1.1, t.op);
 // ── one button: cancelled dinners find their own targets ──
 function targets() { const L = []; for (const b of BW) if (b.pend < 1) L.push([-50 + b.t, b]); for (const t of TH) { if (t.op) continue; const r = t.s - CAR.s; if (r < -26 || r > (t.k === 'gate' ? t.tk ? 165 : 125 : t.k === 'heli' ? 60 : t.fc ? 80 : t.k === 'dump' ? 165 : 64) || t.hp - t.pend <= 0) continue; if (t.k === 'onc' && r < -2 || CH(t) && (t.bk ? !t.vs : t.t < 1.5)) continue; L.push([t.k === 'cbo' ? 22 : t.fc && r < -1 && t.k !== 'heli' ? 90 : t.k === 'heli' ? 16 : CH(t) ? Math.abs(r) * .4 : t.k === 'gate' ? r * .12 : t.k === 'dump' ? 60 : t.k === 'onc' ? r + 60 : r < -3 ? 200 : r, t]); } return L.sort((a, b) => a[0] - b[0]).map(q => q[1]); }
+// 決めたり急かしたりした指が、そのまま攻撃にならないように。走りだした直後は撃たず、押しっぱなしなら、離すか少し待つまで撃たない
+const LAT = { h: 0 };
+function latSet(p) {
+  LAT.h = p === 'rush' || p === 'run' ? 1 : 0; if (!/^(ring|get|cook|door|park|arrive|drop)$/.test(p)) return;
+  WFX.length = 0; WP.sw = WP.a = 0; for (let i = CR.length - 1; i >= 0; i--) if (!CR[i].tg) CR.splice(i, 1);
+}
+const latOn = auto => { if (!HK.size || !auto) LAT.h = 0; return G.pt < .5 || LAT.h && G.pt < 1.6; };
 function attack(auto) {
   G.press = (G.press || 0) + 1; IN.kick = 1; if (G.mode !== 'play') return; const p = G.ph; if (p === 'melee') return mpress(); if (p === 'ring') { if (G.pt > (auto ? 2 : .6)) goRush(); return; } if (p === 'cook' || p === 'door') { G.wk = (G.wk || 0) + 1; SND.mash(G.wk % 19); IN.kick = 1; return; } if (G.nod > 0) return; if (G.st) { if (G.st.on && G.press % 30 === 1) UI.call(G.st.k === 'fumi' ? pick(['電車には、勝てない', '貧乏ゆすりで、棒は上がらない', '遮断機に、文句を言った。無視された']) : pick(['いまは、撃てない', '構えただけだ。撃ってない', '全員に、にらまれた'])); return; } if (G.fix > 0) { G.fix -= .075; SND.mash(G.press % 19); return; } if (G.sil) { G.sx++; SND.mash(G.sx); return; }
   if (p === 'get' && G.J && G.J.rs && G.J.rs.length > 1) { if (!auto && G.J.rp < G.J.r0 - .35) { G.J.rp = 0; SND.mash(18); } return; }
-  if (p === 'drop' || p === 'get' || p === 'park' || p === 'end') { SND.toss(G.press); puff(3); return; }
+  if (!/^(cruise|rush|run)$/.test(p) || p !== 'cruise' && latOn(auto)) return;
   const n = Math.max(1, Math.round(Math.min(8, 1.6 + G.lv * .7 + Math.min(2, G.combo / 40 | 0)) * lerp(1, .5, tired()) * (1 + .35 * fxL('shock')))), L = targets(), WQ = wOn(); if (!WQ) SND.toss(G.combo); CAR.hop = WQ ? .02 : .09; if (p !== 'cruise') G.sen = Math.min(1, G.sen + .0065);
   if (WQ) { weapon(WQ, n, L); if (p === 'cruise' && Math.random() < .12) flock(); return; }
   for (let i = 0; i < n; i++) { let t = null; for (let k = 0; k < L.length; k++) { const q = L[(i + k) % Math.min(L.length, Math.max(1, i < 2 ? 1 : 3))] || L[k]; if (q.hp - q.pend > 0) { t = q; break; } } if (!t) t = L.find(q => q.hp - q.pend > 0) || null; shoot(t, i, n); } if (p === 'cruise' && Math.random() < .12) flock();
 }
 function shoot(t, i, n) { const a = (i / n - .5) * 2.6 + rnd(-.2, .2), dist = t ? Math.abs((t.s || CAR.s) - CAR.s) : 70; if (t) t.pend++; CR.push({ k: AMMO[(i * 3 + G.press) % 7], sp: rnd(9, 16) * rsgn(), t: -i * .012, T: .26 + Math.min(.5, dist / 230), tg: t, ax: Math.sin(a) * rnd(3, 7.5), ay: Math.cos(a) * rnd(2.5, 6) + 1, h: [], c: AMMO[(i * 3 + G.press) % 7].c, fx: rnd(-9, 9), fy: rnd(6, 20), fz: rnd(45, 85) }); }
-function puff(n) { for (let i = 0; i < n; i++) shoot(null, i, n); }
 function stepCr(dt) {
   for (let i = CR.length - 1; i >= 0; i--) { const c = CR[i]; c.t += dt; if (c.t < 0) continue; const u = Math.min(1, c.t / c.T), e = u * u * (3 - 2 * u) * .5 + u * u * .5; if (c.tg && (c.tg.dead || c.tg.gone)) { c.dst = c.lp || W3(CAR.s + 40, 0, 8); c.tg = null; } const b = c.tg ? tpos(c.tg) : c.dst || W3(CAR.s + c.fz, c.fx, c.fy); c.lp = b; const s = Math.sin(u * PI), a = CAR.p, O = c.o || [CAR.x, a.h + 2.4, CAR.z], x = lerp(O[0], b[0], e) - a.tz * c.ax * s, y = (c.rol ? .55 * c.k.s + CAR.p.h + (b[1] - CAR.p.h) * e * e * .3 : lerp(O[1], b[1], e)) + c.ay * s + (c.bn ? Math.abs(Math.sin(u * PI * 3)) * c.bn * (1 - u * .6) : 0), z = lerp(O[2], b[2], e) + a.tx * c.ax * s; c.vx = x - (c.x === undefined ? CAR.x : c.x); c.vy = y - (c.y === undefined ? a.h + 2 : c.y); c.vz = z - (c.z === undefined ? CAR.z : c.z); c.x = x; c.y = y; c.z = z; c.h.unshift([x, y, z]); if (c.h.length > 9) c.h.pop(); if (u >= 1) { if (c.k.m === 'cola') for (let q = 0; q < 2; q++) sp(x, y, z, 0, 1, 0, .3, [1, .95, .85], .3, 2, 1, 0, 0); if (c.tg) { const t = c.tg, dm = c.dm || 1; t.pend -= dm; hit(t, dm, c); if (c.k.fx) c.k.fx(t, x, y, z, dm); if (c.k.ch && !c.cn) { const L = targets().filter(q => q !== t && q.hp - q.pend > 0).slice(0, c.k.ch); for (const n of L) { n.pend += dm * .35; CR.push(Object.assign({}, c, { t: 0, T: .18, tg: n, o: [x, y, z], h: [], dm: dm * .35, cn: 1, ay: 0, ax: 0 })); } } splat(c.k.m, x, y, z, t.dead ? 16 : 7, 10, [G.cv[0] * .75, G.cv[1] * .75]); if ((c.k.m === 'pizza' || c.k.m === 'dango') && !c.o) { const n = targets().find(q => q !== t && q.hp - q.pend > 0); if (n) { n.pend++; CR.push(Object.assign({}, c, { t: 0, T: .3, tg: n, o: [x, y, z], h: [], ax: rnd(-3, 3), ay: 3 })); } } else if (c.k.m === 'don') for (const q of TH) if (!q.dead && q !== t && Math.abs(q.s - t.s) < 7 && q.k !== 'dump' && q.k !== 'gate') hit(q, 1, c); } else { for (let k = 0; k < 4; k++) sp(x, y, z, rnd(-5, 5) + G.cv[0] * .6, rnd(-2, 6), rnd(-5, 5) + G.cv[1] * .6, .22, c.c, .5); } CR.splice(i, 1); } }
 }
@@ -3044,21 +3050,18 @@ function buildFolk() {
 // ───────── junctions, routes, the navigator that never says sorry ─────────
 const JN = { c: null, q: -1, ex: [], sel: 0, base: null, on: 0, px: 0, hold: 0 };
 const steer = () => clamp(IN.r + IN.tr - IN.l - IN.tl + IN.lx, -1, 1), dirN = a => a < -2 || a > 2 ? 'もどる' : a < -1.05 ? '左折' : a < -.38 ? '斜め左' : a > 1.05 ? '右折' : a > .38 ? '斜め右' : '直進';
+// 曲がり先を選べるのは、流している間だけ。依頼を受けたら、全部届けるまで案内どおりに走る
 function junct(dt) {
-  extend(); const play = G.mode === 'play', p = G.ph, hot = p === 'rush' || p === 'run', q = curI(), c = PA.ch[q], ns = PA.ns[q], d = ns === undefined ? 1e9 : ns - 20 - CAR.s, sx = steer(), hit = Math.abs(sx) > .5 && !JN.hold; if (Math.abs(sx) > .5) JN.hold = 1; else if (Math.abs(sx) < .25) JN.hold = 0;
-  if (JN.c !== c) { JN.c = c; JN.base = PA.ch.slice(q + 1); JN.bg = JN.base.indexOf(G.ge); JN.done = 0; JN.ch = 0; } JN.d = d; const ex = RD.out[c.e]; JN.ex = ex; JN.nx = PA.ch[q + 1]; JN.sel = JN.nx ? ex.findIndex(o => o.e === JN.nx.e) : -1;
-  const ok = play && !UI.on() && (hot || p === 'cruise' || p === 'ring') && !G.st && !(G.nod > 0) && ex.length > 1 && !(hot && G.goal < ns) && JN.sel >= 0; JN.on = ok && d < 62 + CAR.v * 3.4 && d > 12 + CAR.v * .5 ? 1 : 0;
+  extend(); const play = G.mode === 'play', p = G.ph, q = curI(), c = PA.ch[q], ns = PA.ns[q], d = ns === undefined ? 1e9 : ns - 20 - CAR.s, sx = steer(), hit = Math.abs(sx) > .5 && !JN.hold; if (Math.abs(sx) > .5) JN.hold = 1; else if (Math.abs(sx) < .25) JN.hold = 0;
+  if (JN.c !== c) { JN.c = c; JN.base = PA.ch.slice(q + 1); JN.ch = 0; } JN.d = d; const ex = RD.out[c.e]; JN.ex = ex; JN.nx = PA.ch[q + 1]; JN.sel = JN.nx ? ex.findIndex(o => o.e === JN.nx.e) : -1;
+  const ok = play && !UI.on() && (p === 'cruise' || p === 'ring') && !G.st && !(G.nod > 0) && ex.length > 1 && JN.sel >= 0; JN.on = ok && d < 62 + CAR.v * 3.4 && d > 12 + CAR.v * .5 ? 1 : 0;
   if (JN.on && hit) turnSel(sx > 0 ? 1 : -1);
-  if (!JN.on && JN.ch && !JN.done && d < 14 + CAR.v * .6) { JN.done = 1; if (hot && JN.nx.e !== JN.base[0].e) missed(); }
 }
 function turnSel(v) {
-  const i = clamp(JN.sel + v, 0, JN.ex.length - 1); if (i === JN.sel) return; const e = JN.ex[i].e, q = curI(), hot = G.ph === 'rush' || G.ph === 'run'; let es; if (JN.base.length && e === JN.base[0].e) { const g = JN.bg; es = JN.base.slice(0, hot && g >= 0 ? g + 1 : undefined).map(c => c.e); } else if (hot && G.gp) es = e === G.gp.de ? [e] : [e].concat(way(plan(e, base_, 25), G.gp.de)); else es = [e];
-  const g = setTail(q, es); JN.ch = 1; JN.sel = i; if (g) { G.dod = 1; } SND.mash(9); if (hot && G.gp) { const J = G.J, s = goalS(); G.goal = s; if (G.ph === 'rush') J.sS = s; else J.sH = s; if (G.nx > PA.ns[q]) G.nx = CAR.s + 20; }
+  const i = clamp(JN.sel + v, 0, JN.ex.length - 1); if (i === JN.sel) return; const e = JN.ex[i].e, q = curI(), es = JN.base.length && e === JN.base[0].e ? JN.base.map(c => c.e) : [e];
+  setTail(q, es); JN.ch = 1; JN.sel = i; SND.mash(9);
 }
-function missed() { UI.call(G.dod ? '検問を、見なかったことにした' : 'ルートを再検索します'); if (G.dod) { dia('検問の手前で、曲がった'); shot('dodge', 16, '検問を、直前で曲がって避けた'); } later(.7, () => { if (/rush|run/.test(G.ph)) { G.yl = G.yf = 0; yell(G.dod ? 'dodge' : 'reroute'); G.dod = 0; } }); }
 more({
-  reroute: ['案内に逆らった！\n初めての反抗期だ！', '再検索？\n俺の人生も頼む！', 'そこを曲がれと\n言われると、曲がれない！', '近道だ！ たぶん！\nおそらく！ きっと！', '「戻ってください」？\n戻れるなら、二十歳に戻る！', 'ナビより勘だ！\n勘で個人事業主になった男だぞ！', '遠回りにも\n意味がある！ 報酬はない！', '知らない道だ！\n知ってる絶望だ！', 'ルートを外れるのは\n慣れてる！ 人生で！', '声が冷たいぞ、ナビ！\n怒ってるのか！'],
-  dodge: ['検問？ 見てない！\nこの道が好きなだけだ！', '曲がっただけだ！\n何もやましくない！ 少しある！', '税金の使い道より\n俺の曲がり道！', '直前で曲がる才能！\n履歴書に書けねえ！'],
   kin: ['近道の「近」は\n身の危険が近いの「近」だ！', '道が細い！\n俺の命綱も細い！', '生活圏を失礼します！\n洗濯物、いい匂いです！', '誰も通らない道には\n理由がある！ いま分かった！'],
   too: ['景色がいい！\n時間は、ない！', '遠回りの配達料は\n出ません！ 知ってます！', '急がば回れ。\n回ったら、怒られる！', '静かな道だ。\n催促の通知だけが、うるさい']
 });
@@ -3239,7 +3242,7 @@ function fumi(dt) {
   if (c.id !== N.id && !G.st) { c.id = N.id; c.set = null; const m = xMode(c); if (m && D > 130 && !G.boss) { const f = rsgn(), n = m > 1 ? 3 + (Math.random() < .3) : 1; c.set = []; c.kz = m > 1 ? 1 : 0; for (let i = 0; i < n; i++) { const t = { x: 0, dir: i & 1 ? -f : f, sp: 33, n: 5, c: pick(TCOL), x0: c }; c.set.push(t); RT.push(t); } } }
   if (c.set && D > 95 && !G.st) c.set.forEach((t, i) => t.x = c.x - t.dir * (t.sp * (eta + 3.1 + i * 5.6) + 8));
   // 手前の角で、曲がるか決められるように
-  if (c.set && c.wn !== N.id && N.q > curI() && JN.d < 100 + CAR.v * 3.6 && JN.d > 20) { c.wn = N.id; UI.call(c.kz ? 'この先、開かずの踏切。手前で曲がれる' : 'この先の踏切、鳴りはじめそうだ'); }
+  if (c.set && c.wn !== N.id && N.q > curI() && JN.d < 100 + CAR.v * 3.6 && JN.d > 20) { c.wn = N.id; UI.call(c.kz ? hot ? 'この先、開かずの踏切。もう、曲がれない' : 'この先、開かずの踏切。手前で曲がれる' : 'この先の踏切、鳴りはじめそうだ'); }
   if (c.al && !G.st && D > 9 + CAR.v * CAR.v / 90 && D < 48 + CAR.v * CAR.v / 21) {
     for (const t of TH) if (t.k !== 'dump' && (!CH(t) || KD_[t.k].th)) t.gone = 1; BW.length = 0; G.st = { k: 'fumi', c, s: N.s, t: 0, on: 0, q: 0, up: 0, ah: Math.random() < (c.kz ? .85 : .5) ? 1 : 0 }; G.nod = 0; UI.nod(0); UI.big(c.kz ? '開かずの踏切' : '踏切', c.kz ? pick(['開いたのを、見た人がいない', '町内で、いちばん働いている棒']) : pick(['かん、かん、かん', '電車は、待ってくれない']), 1); SND.skid();
   }
@@ -3585,7 +3588,7 @@ more({
 });
 FIT.push([() => SKY_[SV.sky].m < 3 && G.clk < 17.5, '天日に干した', '影を踏んで', '影だけ先に']);
 Object.assign(UIX, {
-  ctl() { if (!this.p) return; const p = G.ph, a = p === 'ring' ? '断る' : p === 'cook' ? '受けキャン' : '眠気覚まし', jq = p === 'run' && G.jq && !G.jq.st, b = jq ? '数珠を断る' : G.stop ? '発進' : '停止', n = G.nod > 0 ? 1 : 0, wb = wOn() && /^(cruise|rush|run)$/.test(p) ? wOn().b : '攻撃', d = rollOK() || jq ? 0 : 1, c = p === 'get' && G.J && G.J.rs && G.J.rs.length > 1 ? 'これで出発' : wb, e = a === '眠気覚まし' && !n, K = a + b + n + d + c + e; if (K === this.ck) return; this.ck = K; const B_ = this.p.querySelector('[data-b]'), U = this.p.querySelector('[data-u]'); B_.firstChild.textContent = a; U.firstChild.textContent = b; { const A_ = this.p.querySelector('[data-k]'); A_.firstChild.textContent = c; A_.classList.toggle('dc', c === 'これで出発'); } B_.classList.toggle('hot', !!n); B_.classList.toggle('dim', e); U.classList.toggle('go', !!G.stop); U.classList.toggle('dim', !!d); }
+  ctl() { if (!this.p) return; const p = G.ph, a = p === 'ring' ? '断る' : p === 'cook' ? '受けキャン' : '眠気覚まし', jq = p === 'run' && G.jq && !G.jq.st, b = jq ? '数珠を断る' : G.stop ? '発進' : '停止', n = G.nod > 0 ? 1 : 0, wb = wOn() && /^(cruise|rush|run)$/.test(p) ? wOn().b : '攻撃', d = rollOK() || jq ? 0 : 1, c = p === 'get' && G.J && G.J.rs && G.J.rs.length > 1 ? 'これで出発' : wb, e = a === '眠気覚まし' && !n, t = p === 'cook' || p === 'door' ? 1 : 0, K = a + b + n + d + c + e + t; if (K === this.ck) return; this.ck = K; const B_ = this.p.querySelector('[data-b]'), U = this.p.querySelector('[data-u]'); B_.firstChild.textContent = a; U.firstChild.textContent = b; { const A_ = this.p.querySelector('[data-k]'); A_.firstChild.textContent = c; A_.classList.toggle('dc', c === 'これで出発'); } B_.classList.toggle('hot', !!n); B_.classList.toggle('dim', e); U.classList.toggle('go', !!G.stop); U.classList.toggle('dim', !!d); for (const q of this.p.querySelectorAll('.sd')) q.classList.toggle('dim', !!t); }
 });
 // ───────── 地蔵の、心の声。[いつ, 重み, 言葉] ─────────
 const rainy = () => SKY_[SV.sky].m === 3, snowy = () => SKY_[SV.sky].m === 4;
