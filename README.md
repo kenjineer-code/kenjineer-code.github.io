@@ -53,3 +53,7 @@ cruxevo-lumen-grid.html はCruxevoシリーズ第二弾の紹介ページ。ホ�
 Cloudflare Pages の `functions/dobon-privacy.html.js` は専用ポリシーだけを内部で読み出し、拡張子付きの固定URLを維持する。
 
 ゲーム画面はAndroid内部テスト版（1.0.10、ビルド19）をエミュレーターで撮影し、OSの上下のバーを除いて `assets/dobon/screens/` に保存。ホーム、CPU対戦、練習中の強い気配・見破り成功・ドボン、レートランキングの6枚を掲載する。
+
+## 無料ブラウザゲーム
+
+トップページの「すぐに遊べる無料ブラウザゲーム」欄（`#browser-games`）から、`/mitsuo/` の『フーデリ黙示録　みつお』へ直接リンクする。画像は `assets/mitsuo/title.webp`（ゲーム画面）。
