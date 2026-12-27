@@ -2158,7 +2158,7 @@ const BOSS = [null,
 // 商品を奪いにくる者: ついばむ → つかむ → 逃げる
 function thief(t, dt) {
   const ufo = t.k === 'ufo', J = G.J; if (G.ph !== 'run') { t.gone = G.ph !== 'bust'; return; }
-  if (!t.ar) { t.rel -= 50 * dt; t.h = damp(t.h, 5.5 + Math.max(0, t.rel - 13) * .045, 3, dt); t.d = damp(t.d, Math.sin(t.t * 1.7 + t.ph) * 3, 3, dt); t.s = CAR.s + t.rel; if (t.rel > 15) return; if (!ufo) return swoop(t, dt); t.ar = 1; t.u = 0; }
+  if (!t.ar) { farIn(t); t.rel -= Math.max(50, onV()) * dt; t.h = damp(t.h, 5.5 + Math.max(0, t.rel - 13) * .045, 3, dt); t.d = damp(t.d, Math.sin(t.t * 1.7 + t.ph) * 3, 3, dt); t.s = CAR.s + t.rel; if (t.rel > 15) return; if (!ufo) return swoop(t, dt); t.ar = 1; t.u = 0; }
   if (!ufo) return swoop(t, dt);
   if (t.lv) { t.rel -= Math.max(26, CAR.v * .6 + 8) * dt; t.h = damp(t.h, 15, 1.6, dt); t.s = CAR.s + t.rel; t.go = 0; if (t.rel < -44) t.gone = 1; return; } // 用が済んだら、頭上をこえて去る
   const u = t.u += dt;
@@ -2174,7 +2174,7 @@ const BIRDK = () => pick2([['kara', 62], ['gri', 19], ['tenma', 19]]);
 let NB = 0;
 function ann(s, f) { const g = { f: () => { UI.call(s); if (f) f(); } }; for (let i = NB; i < TH.length; i++) TH[i].an = g; }
 function inView(t) {
-  if (t.dead) return false; const K = KD_[t.k], far = (t.k === 'gate' ? 95 : t.k === 'dump' ? 80 : K.th ? 62 : t.fc ? 60 : K.car || t.jam ? 58 : 42) + (t.rv ? 14 : 0) + (t.hp < t.mh ? 30 : 0), q = tpos(t), E = CAM.eye, A_ = CAM.at, f = [A_[0] - E[0], A_[1] - E[1], A_[2] - E[2]], l = Math.hypot(...f), v = [q[0] - E[0], q[1] - E[1], q[2] - E[2]], z = (v[0] * f[0] + v[1] * f[1] + v[2] * f[2]) / l; if (z < 2.5 || z > far) return false;
+  if (t.dead) return false; const K = KD_[t.k], far = (t.k === 'gate' ? 95 : t.k === 'dump' ? 80 : K.th ? 62 : t.fc ? Math.max(60, onV() * 2) : K.car || t.jam ? 58 : 42) + (t.rv ? 14 : 0) + (t.hp < t.mh ? 30 : 0), q = tpos(t), E = CAM.eye, A_ = CAM.at, f = [A_[0] - E[0], A_[1] - E[1], A_[2] - E[2]], l = Math.hypot(...f), v = [q[0] - E[0], q[1] - E[1], q[2] - E[2]], z = (v[0] * f[0] + v[1] * f[1] + v[2] * f[2]) / l; if (z < 2.5 || z > far) return false;
   const th = Math.tan(CAM.fov * PI / 360), hl = Math.hypot(f[0], f[2]), x = (v[2] * f[0] - v[0] * f[2]) / hl, y = v[1] - f[1] / l * z; return Math.abs(x) < z * th * Math.min(1.7, innerWidth / innerHeight) * .95 && Math.abs(y) < z * th;
 }
 function chase(c) {
@@ -2356,7 +2356,7 @@ function spawner() {
 }
 const tpos = t => t.k === 'bw' ? [t.x, t.y, t.z] : W3(t.s, t.d, t.h ? t.h : t.k === 'dump' ? 4 : t.k === 'gate' ? 1.6 : t.k === 'truck' ? 1.8 : 1.1, t.op);
 // ── one button: cancelled dinners find their own targets ──
-function targets() { const L = []; for (const b of BW) if (b.pend < 1) L.push([-50 + b.t, b]); for (const t of TH) { if (t.op) continue; const r = t.s - CAR.s; if (r < -26 || r > (t.k === 'gate' ? t.tk ? 165 : 125 : t.k === 'heli' ? 60 : t.fc ? 80 : t.k === 'dump' ? 165 : 64) || t.hp - t.pend <= 0) continue; if (t.k === 'onc' && r < -2 || CH(t) && (t.bk ? !t.vs : t.t < 1.5)) continue; L.push([t.k === 'cbo' ? 22 : t.fc && r < -1 && t.k !== 'heli' ? 90 : t.k === 'heli' ? 16 : CH(t) ? Math.abs(r) * .4 : t.k === 'gate' ? r * .12 : t.k === 'dump' ? 60 : t.k === 'onc' ? r + 60 : r < -3 ? 200 : r, t]); } return L.sort((a, b) => a[0] - b[0]).map(q => q[1]); }
+function targets() { const L = []; for (const b of BW) if (b.pend < 1) L.push([-50 + b.t, b]); for (const t of TH) { if (t.op) continue; const r = t.s - CAR.s; if (r < -26 || r > (t.k === 'gate' ? t.tk ? 165 : 125 : t.k === 'heli' ? 60 : t.fc ? clamp(onV() * 3, 80, 190) : t.k === 'dump' ? 165 : 64) || t.hp - t.pend <= 0) continue; if (t.k === 'onc' && r < -2 || CH(t) && (t.bk ? !t.vs : t.t < 1.5)) continue; L.push([t.k === 'cbo' ? 22 : t.fc && r < -1 && t.k !== 'heli' ? 90 : t.k === 'heli' ? 16 : CH(t) ? Math.abs(r) * .4 : t.k === 'gate' ? r * .12 : t.k === 'dump' ? 60 : t.k === 'onc' ? r + 60 : r < -3 ? 200 : r, t]); } return L.sort((a, b) => a[0] - b[0]).map(q => q[1]); }
 // 決めたり急かしたりした指が、そのまま攻撃にならないように。走りだした直後は撃たず、押しっぱなしなら、離すか少し待つまで撃たない
 const LAT = { h: 0 };
 function latSet(p) {
@@ -3513,16 +3513,21 @@ function undone() { const L = []; if (G.J && !(G.J.tot >= 0 && G.res.includes(G.
 // 正面の敵は、一撃だけ置いて、すれ違っていく
 // 間合いまで詰めたら一気に突っこみ、真横で一撃、そのまま後ろへ。こちらが速いほど、すれ違いも速い
 const PASW = { riv: ['すれ違いざまに、丼を叩きつけられた！', '同業者の、挨拶がわりの丼！', '配達員に、配達された！'], ace: ['伝説の、三品同時がけ！', 'ベテランの一撃！ 盛りつけまで、美しい！'], drone: ['頭上から、置き配された！', 'ドローンが、荷物を落とした！ 頭に！'] };
+// 前から来る者は、どの距離でも、道の上をこちらへ進んでくる（自分の速さ＋相手の速さで近づく）
+const onV = (own = 10) => CAR.v + own;
+// 速い乗り物でも迎えうつ間があるように、遠くから来させる。続けて来る者は、間をあける
+function farIn(t) { if (t.fi) return; const n = TH.filter(o => o !== t && o.fi && !o.dead && o.rel > 30 && Math.abs(o.r0 - t.rel) > 3).length; t.r0 = t.rel; t.fi = 1; t.rel = Math.max(t.rel, onV() * 4.6 + n * 6) + n * Math.max(0, onV() * .28 - 6); t.s = CAR.s + t.rel; }
 function passBy(t, dt) {
-  const K = KD_[t.k], lob = PASW[t.k], r0 = t.rel, rush = Math.max(34, CAR.v + 9), W = t.k === 'aori' ? 1.4 : 1; if (t.of === undefined) { t.sd = t.td < CAR.d ? -1 : 1; for (const o of TH) if (o !== t && o.of !== undefined && !o.dead && Math.abs(o.rel - r0) < 3 && o.sd === t.sd) t.sd = -t.sd; t.of = t.sd * W; }
-  t.rel -= (r0 > 150 ? 78 : r0 > 74 ? 48 : r0 > 15 ? (t.k === 'ace' ? 17 : 22) : rush) * dt; if (K.air) t.h = damp(t.h, r0 > 24 || r0 < -2 ? 4.6 + Math.sin(t.t * 2 + t.ph) * .5 : 2.5, r0 > 24 ? 2 : 5, dt);
+  farIn(t);
+  const K = KD_[t.k], lob = PASW[t.k], r0 = t.rel, rush = Math.max(34, onV(12)), W = t.k === 'aori' ? 1.4 : 1; if (t.of === undefined) { t.sd = t.td < CAR.d ? -1 : 1; for (const o of TH) if (o !== t && o.of !== undefined && !o.dead && Math.abs(o.rel - r0) < 3 && o.sd === t.sd) t.sd = -t.sd; t.of = t.sd * W; }
+  t.rel -= (r0 > 150 ? Math.max(78, onV()) : r0 > 74 ? Math.max(48, onV()) : r0 > 15 ? Math.max(22, onV(t.k === 'ace' ? 7 : 10)) : rush) * dt; if (K.air) t.h = damp(t.h, r0 > 24 || r0 < -2 ? 4.6 + Math.sin(t.t * 2 + t.ph) * .5 : 2.5, r0 > 24 ? 2 : 5, dt);
   let D = t.td + Math.sin(t.t * 2 + t.ph) * .5; if (t.rel < 52) D = t.rel > 9 ? t.td = CAR.d + t.of : t.sh ? t.td + t.sd * 1.2 : t.td; t.d = damp(t.d, clamp(D, -4.2, 4.2), t.rel > 9 ? 4 : 5, dt); t.s = CAR.s + t.rel;
   if (!t.sh && hotP() && !G.sil && t.rel < 1.6) { t.sh = 1; if (Math.abs(t.d - CAR.d) < W + .8) { hurt(t.k === 'ace' ? 10 : 5, lob ? 'bowl' : t.k === 'shiro' ? 'ram' : 'bite'); SND.crash(); if (lob) { SND.splat(); UI.call(pick(lob)); const p = W3(CAR.s + .4, (CAR.d + t.d) / 2, 1.8); for (let k = 0; k < (t.k === 'ace' ? 40 : 20); k++) sp(p[0], p[1], p[2], rnd(-6, 6) + G.cv[0], rnd(2, 8), rnd(-6, 6) + G.cv[1], .3, [1, .85, .5], .7, -16, 1, 2, 0); } if (Math.random() < .7) later(.3, () => yell('pasH', 1)); } else UI.call(pick(['かわした！', '紙一重！', 'すれ違った。目は、合わせていない'])), Math.random() < .5 && yell('dodge', 1); }
   if (t.rel < -44) t.gone = 1;
 }
 // 鳥たちは、すれ違いざまに一品さらう
 function swoop(t, dt) {
-  const J = G.J, my = t.k !== 'kara'; if (!t.ar) { t.ar = 1; t.go = 1; } t.rel -= (t.got ? 10 : t.rel > 1.4 ? 17 : 30) * dt; t.d = damp(t.d, t.got ? Math.sin(t.t * 2 + t.ph) * 2.6 : CAR.d, 3, dt); t.h = damp(t.h, t.got ? 5.4 : my ? 3.3 : 3.2, 3, dt); t.s = CAR.s + t.rel;
+  const J = G.J, my = t.k !== 'kara'; if (!t.ar) { t.ar = 1; t.go = 1; } t.rel -= (t.got ? 10 : t.rel > 1.4 ? Math.max(17, onV(7)) : 30) * dt; t.d = damp(t.d, t.got ? Math.sin(t.t * 2 + t.ph) * 2.6 : CAR.d, 3, dt); t.h = damp(t.h, t.got ? 5.4 : my ? 3.3 : 3.2, 3, dt); t.s = CAR.s + t.rel;
   if (!t.got && !t.sh && t.rel < 1.4) { t.sh = 1; t.got = 1; G.taste = Math.max(0, G.taste - 8 * (1 - lv('bag') * .15)); UI.hurt(); SND.toss(3); G.shake = Math.max(G.shake, .4); UI.call('一品、さらわれた！ 逃げる前に、撃ち落とせ！'); G.yl = G.yf = 0; yell(my ? t.k + 'G' : 'grab', 1); }
   if (t.rel < -25) { t.gone = 1; if (t.got) { const s = t.k === 'gri' ? '一口食べて、神々しくうなずいた' : t.k === 'tenma' ? 'たてがみで、口をふいて去った' : 'おかずを一品、持っていかれた'; UI.call(s); dia((t.k === 'gri' ? 'グリフィンが' : t.k === 'tenma' ? '天馬が' : 'カラスが') + '、' + s); } }
 }
