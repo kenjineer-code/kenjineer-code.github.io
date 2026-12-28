@@ -3479,6 +3479,12 @@ function budOk(k) {
   if ((n[k] || 0) >= 1 + BUDC[k] * (G.clk - 9.6) / 9) return false; if ((n[k] || 0) >= BUDC[k] + (k === 'ria' && rtK('too') ? 2 : 0)) return false; if ((k === 'od' || k === 'tw') && (n.od || 0) + (n.tw || 0) > 2) return false; return !(G.time - BUD.t < BUDG[k]);
 }
 const budUse = (k, e = 1) => { BUD.n[k] = Math.max(0, (BUD.n[k] || 0) + e); if (e > 0 && k !== 'hp') BUD.t = G.time; };
+// 同じ物は、しばらく出ない。同じ街でも、二日は続けない（記録に残すので、日をまたいでも効く）
+// SV.eh 次に出てよい日, SV.ez 最近、何かが起きた街と日
+const evR = k => !(SV.days < ((SV.eh || {})[k] || 0)), evM = (k, n) => { (SV.eh = SV.eh || {})[k] = SV.days + n; };
+const evZ = () => { const a = zoneOf(CAR.s + 140); return !(SV.ez || []).some(e => (e[0] === G.z || e[0] === a) && SV.days - e[1] < 2); };
+const evZm = () => { SV.ez = [[G.z, SV.days], ...(SV.ez || []).filter(e => e[0] !== G.z && SV.days - e[1] < 2)]; };
+const EVD = { tw: 8, od: 4, ria: 2, sp: 3 };
 // 似合う街でだけ、起きる  0 桜 1 提灯 2 新都心 3 向日葵 4 みなと 5 大橋 6 もみじ 7 雪見 8 湖畔
 const EVZ = {
   baba: '0123', daimyo: '016', silv: '01234', inu: '0124', ushi: '368', kaiju: '38', kota: '0378', nessi: '8', kujira: '458', ojisan: '02458',
@@ -3891,6 +3897,7 @@ const ODD = {
 };
 // 続き物は、一度見たら次は 10〜20日後。四回で、二期かそれ以上
 const serD = () => SV.days + 10 + Math.floor(Math.random() * 11), serT = k => { const o = SV.sr = SV.sr || {}; if (o[k] === undefined) o[k] = serD(); return o[k]; }, serOk = k => SV.days >= serT(k);
+const ODSR = /^(baba|silv)$/; // 続き物は、別の暦で動く
 const ODS = { cd: 9, last: [], day: '', lb: [], f: 0 };
 // いまの視点で、画面の中にいるか
 function onCam(q, m = .86) { const E = CAM.eye, A_ = CAM.at, f = [A_[0] - E[0], A_[1] - E[1], A_[2] - E[2]], l = Math.hypot(...f), v = [q[0] - E[0], q[1] - E[1], q[2] - E[2]], z = (v[0] * f[0] + v[1] * f[1] + v[2] * f[2]) / l; if (z < 2) return false; const th = Math.tan(CAM.fov * PI / 360), hl = Math.hypot(f[0], f[2]) || 1, x = (v[2] * f[0] - v[0] * f[2]) / hl, y = v[1] - f[1] / l * z; return Math.abs(x) < z * th * Math.min(1.7, innerWidth / innerHeight) * m && Math.abs(y) < z * th * 1.05; }
@@ -3915,15 +3922,15 @@ function oddGo(k) {
 function oddPos(o) { if (o.A) { const a = o.A, d = -15; return [a.x - a.tz * d, a.h, a.z + a.tx * d]; } if (o.f) return [o.f.x, o.f.y, o.f.z]; const a = at(o.s, {}, o.P); return [a.x - a.tz * o.d, a.h, a.z + a.tx * o.d]; }
 function oddStep(dt) {
   const D = SV.cyc + '/' + SV.day; if (ODS.day !== D) { ODS.day = D; serT('baba'); serT('silv'); ODS.cd = rnd(10, 26); G.odd = null; } const cr = G.ph === 'cruise', o = G.odd;
-  if (!o) { if (!cr || G.pt < 3 || UI.on() || (ODS.cd -= dt) > 0 || !budOk('od')) return; const L = Object.keys(ODD).filter(k => !ODS.last.includes(k) && evz(k) && (!ODD[k].v || ODD[k].v())).map(k => [k, ODD[k].w]); if (!L.length || !oddGo(pick2(L))) ODS.cd = 1.5; else budUse('od'); return; }
-  o.t += dt; const q = oddPos(o), dx = q[0] - CAR.x, dz = q[2] - CAR.z, R_ = hyp(dx, dz), f = dx * CAR.p.tx + dz * CAR.p.tz, end = () => { if (!o.se) { budUse(o.Z.tw ? 'tw' : 'od', -1); if (o.Z.tw) delete SPS.seen[o.k]; } G.odd = null; ODS.cd = rnd(14, 26); };
+  if (!o) { if (!cr || G.pt < 3 || UI.on() || (ODS.cd -= dt) > 0 || !budOk('od')) return; const L = Object.keys(ODD).filter(k => !ODS.last.includes(k) && evz(k) && (ODSR.test(k) || evR(k) && evZ()) && (!ODD[k].v || ODD[k].v())).map(k => [k, ODD[k].w]); if (!L.length || !oddGo(pick2(L))) ODS.cd = 1.5; else budUse('od'); return; }
+  o.t += dt; const q = oddPos(o), dx = q[0] - CAR.x, dz = q[2] - CAR.z, R_ = hyp(dx, dz), f = dx * CAR.p.tx + dz * CAR.p.tz, end = () => { if (!o.se) { budUse(o.Z.tw ? 'tw' : 'od', -1); if (!ODSR.test(o.k)) evM((o.Z.tw ? 'tw_' : '') + o.k, 1); } G.odd = null; ODS.cd = rnd(14, 26); };
   if (o.t > o.life || R_ > 420 || o.t > 3 && f < -45 && o.k !== 'silv' || o.p && G.J && G.J.shop === o.p) return end();
   if (o.k === 'silv') { const gap = o.s - CAR.s; o.v = damp(o.v, CAR.v + (gap < 4 ? 11 : gap < 34 ? 5.5 : 16), 2, dt); o.s += o.v * dt; const blk = TH.some(t => oddOnc(t) && t.s > o.s - 4 && t.s < o.s + 55); o.d = damp(o.d, !cr || blk || CAR.d > 0 && Math.abs(gap) < 18 ? 5.2 : 2.3, 3, dt); o.h = o.g > 2 ? damp(o.h || 0, gap > 16 ? 26 : 0, .55, dt) : 0; }
   else if (o.k === 'ojisan') { o.d += dt * 8.5; o.s += dt * CAR.v * .8; }
   else if (o.vx) { o.f.x += o.vx * dt; o.f.z += o.vz * dt; }
   else if (o.v) { const st = CAR.v < 2 && R_ > 26; o.s += o.v * (st ? 2 : 1) * dt; o.d = damp(o.d, !cr || CAR.d > -.4 && R_ < 60 ? 5.6 : 2.3, 1.6, dt); if (cr) for (const t of TH) if (oddOnc(t) && t.s > o.s + 4) t.gone = 1; }
   const see = R_ < o.Z.tr && hyp(q[0] - CAM.eye[0], q[2] - CAM.eye[2]) < o.Z.tr + 14 && onCam([q[0], q[1] + (o.h || 0) + (OHT[o.k] || 1.4), q[2]]) && (o.k !== 'nessi' || o.t > 5 && o.t < 34) && (o.k !== 'ushi' || o.t < 21); o.lk = see ? (o.lk || 0) + dt : 0; if (!o.se && o.lk > .35 && G.mode === 'play' && cr && G.pt > 1) {
-    o.se = 1; o.sa = o.t; if (o.Z.tw) twSee(o); else (SV.od = SV.od || {})[o.k] = 1; const Z = o.Z, L = Z.L[o.g] || Z.L[0], c = L.filter(s => !ODS.lb.includes(s)), s = pick(c.length ? c : L); ODS.lb.push(s); if (ODS.lb.length > 24) ODS.lb.shift(); G.mt = G.time + 11; kuT = Math.max(kuT, G.time + 12); G.rn = Math.max(G.rn || 0, G.time + 9); UI.mut(s); if (Z.rare) { UI.toast('レアな風景　' + (Z.n[0].replace(/、/g, ''))); TA.sfx('ok'); SV.fat = Math.max(0, SV.fat - 3); } const n = Z.n[o.g] || Z.n[0]; later(.5, () => shot((Z.ct ? 'tc_' : 'od_') + o.k + o.g, Z.q + o.g * 3, n)); dia('街で「' + n.replace(/、/g, '') + '」を見た'); G.sce = (G.sce || 0) + 5;
+    o.se = 1; o.sa = o.t; if (!ODSR.test(o.k)) { evM((o.Z.tw ? 'tw_' : '') + o.k, o.Z.tw ? EVD.tw : EVD.od); evZm(); } if (o.Z.tw) twSee(o); else (SV.od = SV.od || {})[o.k] = 1; const Z = o.Z, L = Z.L[o.g] || Z.L[0], c = L.filter(s => !ODS.lb.includes(s)), s = pick(c.length ? c : L); ODS.lb.push(s); if (ODS.lb.length > 24) ODS.lb.shift(); G.mt = G.time + 11; kuT = Math.max(kuT, G.time + 12); G.rn = Math.max(G.rn || 0, G.time + 9); UI.mut(s); if (Z.rare) { UI.toast('レアな風景　' + (Z.n[0].replace(/、/g, ''))); TA.sfx('ok'); SV.fat = Math.max(0, SV.fat - 3); } const n = Z.n[o.g] || Z.n[0]; later(.5, () => shot((Z.ct ? 'tc_' : 'od_') + o.k + o.g, Z.q + o.g * 3, n)); dia('街で「' + n.replace(/、/g, '') + '」を見た'); G.sce = (G.sce || 0) + 5;
     const sv = o.k === 'baba' ? 'vb' : o.k === 'silv' ? 'vs' : 0; if (sv && SV[sv + 'd'] !== D) { SV[sv + 'd'] = D; SV[sv] = Math.min(4, (SV[sv] || 0) + 1); serT(o.k); SV.sr[o.k] = serD(); }
   }
 }
@@ -4035,8 +4042,8 @@ function riaStep(dt) {
   // 何も起きなくても、働いているだけで溜まる
   if ((cr || hot) && !G.st && !G.sil) G.sen = Math.min(1, G.sen + dt * .0048);
   if (!cr && !hot || G.st || G.sil || G.tun || (RIS.cd -= dt) > 0 || !budOk('ria')) return; if (RIA.length > 1 || hot && G.goal - CAR.s < 330) { RIS.cd = 3; return; }
-  const L = Object.keys(RIAD).filter(k => !RIS.last.includes(k) && evz(k, G.ph === 'cruise' ? 90 : 220) && RIAD[k].v()).map(k => [k, RIAD[k].w]); if (!L.length) { RIS.cd = 8; if (RIS.last.length) RIS.last.pop(); return; }
-  const k = pick2(L), s = CAR.s + (hot ? rnd(190, 260) : CAR.v < 2 ? rnd(24, 38) : rnd(75, 130)); if (riaPut(k, s, Math.random() < .6 ? -1 : 1)) { budUse('ria'); RIS.last.unshift(k); RIS.last.length = Math.min(4, RIS.last.length); RIS.cd = hot ? rnd(9, 17) * (rtK('too') ? .45 : 1) : rnd(18, 32); } else RIS.cd = .5;
+  const L = Object.keys(RIAD).filter(k => !RIS.last.includes(k) && evR(k) && evz(k, G.ph === 'cruise' ? 90 : 220) && RIAD[k].v()).map(k => [k, RIAD[k].w]); if (!L.length) { RIS.cd = 8; if (RIS.last.length) RIS.last.pop(); return; }
+  const k = pick2(L), s = CAR.s + (hot ? rnd(190, 260) : CAR.v < 2 ? rnd(24, 38) : rnd(75, 130)); if (riaPut(k, s, Math.random() < .6 ? -1 : 1)) { budUse('ria'); evM(k, EVD.ria); RIS.last.unshift(k); RIS.last.length = Math.min(4, RIS.last.length); RIS.cd = hot ? rnd(9, 17) * (rtK('too') ? .45 : 1) : rnd(18, 32); } else RIS.cd = .5;
 }
 function riaDraw(T) {
   for (const o of RIA) {
@@ -5243,12 +5250,12 @@ function spStep(dt) {
   const cr = G.ph === 'cruise', hot = hotP(); if (!cr && !hot || G.st || G.sil || G.tun || G.mode !== 'play') return;
   for (const q of SPO) {
     const dx = q.x - CAR.x, dz = q.z - CAR.z, D = hyp(dx, dz); if (D > 210) continue; const f = dx * CAR.p.tx + dz * CAR.p.tz, S = SV.sp, Z = q.Z;
-    if (cr && !G.odd && !(G.vw > 0) && f > 30 && !SPS.roll[q.k] && G.pt > 2 && !UI.on()) { const L = Object.keys(TWI).filter(k => TWI[k].at === q.k && !SPS.seen[k] && TWI[k].v()); if (L.length && D < 170 && budOk('tw')) { SPS.roll[q.k] = 1; if (Math.random() < ((SV.tw || {})[L[0]] ? .4 : .8)) twGo(L[0], q); } }
+    if (cr && !G.odd && !(G.vw > 0) && f > 30 && !SPS.roll[q.k] && G.pt > 2 && !UI.on()) { const L = Object.keys(TWI).filter(k => TWI[k].at === q.k && !SPS.seen[k] && evR('tw_' + k) && TWI[k].v()); if (L.length && D < 170 && evZ() && budOk('tw')) { SPS.roll[q.k] = 1; if (Math.random() < ((SV.tw || {})[L[0]] ? .4 : .8)) twGo(L[0], q); } }
     if (SPS.seen['_' + q.k] || D > (Z.w || Z.sky ? 170 : 92) || !onCam([q.x, q.y + Z.h * .6, q.z], .9)) continue; if (G.odd && G.odd.Z.at === q.k) continue;
-    if (cr && S[q.k] === 2 && (SPS.n > 2 || BUD.qt || G.time - SPS.mt < 30)) { SPS.seen['_' + q.k] = 1; continue; } if (cr && G.pt > 1.5 && !UI.on() && !(G.odd && G.odd.se && G.odd.t - G.odd.sa < 8)) { SPS.seen['_' + q.k] = 1; SPS.n++; SPS.mt = G.time; const c = Z.M.filter(s => !ODS.lb.includes(s)), s = pick(c.length ? c : Z.M); ODS.lb.push(s); UI.mut(s); G.mt = Math.max(G.mt || 0, G.time + 10); kuT = Math.max(kuT, G.time + 9); G.rn = Math.max(G.rn || 0, G.time + 8); if (S[q.k] !== 2) { S[q.k] = 2; TA.sfx('ok'); UI.toast('名所を発見　「' + Z.n.replace(/、/g, '') + '」　疲れ −3'); SV.fat = Math.max(0, SV.fat - 3); dia('「' + Z.n.replace(/、/g, '') + '」を、見つけた'); } later(.5, () => shot((Z.ct ? 'tc_s' : 'sp_') + q.k, 20, Z.n)); }
+    if (cr && S[q.k] === 2 && (SPS.n > 2 || !evR('_' + q.k) || BUD.qt || G.time - SPS.mt < 30)) { SPS.seen['_' + q.k] = 1; continue; } if (cr && G.pt > 1.5 && !UI.on() && !(G.odd && G.odd.se && G.odd.t - G.odd.sa < 8)) { SPS.seen['_' + q.k] = 1; evM('_' + q.k, EVD.sp); SPS.n++; SPS.mt = G.time; const c = Z.M.filter(s => !ODS.lb.includes(s)), s = pick(c.length ? c : Z.M); ODS.lb.push(s); UI.mut(s); G.mt = Math.max(G.mt || 0, G.time + 10); kuT = Math.max(kuT, G.time + 9); G.rn = Math.max(G.rn || 0, G.time + 8); if (S[q.k] !== 2) { S[q.k] = 2; TA.sfx('ok'); UI.toast('名所を発見　「' + Z.n.replace(/、/g, '') + '」　疲れ −3'); SV.fat = Math.max(0, SV.fat - 3); dia('「' + Z.n.replace(/、/g, '') + '」を、見つけた'); } later(.5, () => shot((Z.ct ? 'tc_s' : 'sp_') + q.k, 20, Z.n)); }
     else if (hot && D < 62 && G.time > (G.yf || 0) && Math.random() < .7) { SPS.seen['_' + q.k] = 1; G.yl = 0; yell('sp_' + q.k, 0, 1); } else if (hot) SPS.seen['_' + q.k] = 1;
   }
-  if (!cr || G.odd || G.vw > 0 || G.pt < 3 || UI.on() || (SPS.cd -= dt) > 0 || !budOk('tw')) return; const L = Object.keys(TWI).filter(k => !TWI[k].at && !SPS.seen[k] && evz('tw_' + k) && TWI[k].v()).map(k => [k, (SV.tw || {})[k] ? 1 : 2.5]); if (!L.length) { SPS.cd = 15; return; } if (twGo(pick2(L))) { SPS.cd = rnd(22, 40); } else SPS.cd = 1.5;
+  if (!cr || G.odd || G.vw > 0 || G.pt < 3 || UI.on() || (SPS.cd -= dt) > 0 || !budOk('tw')) return; const L = Object.keys(TWI).filter(k => !TWI[k].at && !SPS.seen[k] && evR('tw_' + k) && evZ() && evz('tw_' + k) && TWI[k].v()).map(k => [k, (SV.tw || {})[k] ? 1 : 2.5]); if (!L.length) { SPS.cd = 15; return; } if (twGo(pick2(L))) { SPS.cd = rnd(22, 40); } else SPS.cd = 1.5;
 }
 for (const k in SPOT) VO['sp_' + k] = SPOT[k].S;
 function spMap(g, Q, k) { for (const q of SPO) { const [x, y] = Q(q.x, q.z), r = 7 / k; g.save(); g.translate(x, y); g.rotate(PI / 4); g.fillStyle = q.Z.ct ? '#7a4ac8' : '#f2b93b'; g.strokeStyle = SV.sp[q.k] === 2 ? '#fbf3e0' : '#d8402a'; g.lineWidth = 2.4 / k; g.fillRect(-r, -r, r * 2, r * 2); g.strokeRect(-r, -r, r * 2, r * 2); g.restore(); } }
