@@ -93,8 +93,8 @@
 .tc .wrn{width:92vw;padding:calc(var(--u)*1.6) calc(var(--u)*4)}.tc .wrn h2{margin-bottom:.4em;padding-bottom:.2em}.tc .wrn .lead{margin:.45em 0;line-height:1.5}.tc .wrn .rw{margin-top:.8em}
 @media (orientation:landscape){.tc .ls{display:grid;grid-template-columns:auto auto;gap:calc(var(--u)*.6) calc(var(--u)*2)}}
 #menu{position:absolute;inset:0;z-index:50}
-#fsb{position:absolute;right:calc(1.4% + env(safe-area-inset-right,0px));top:2.4%;z-index:60;width:calc(var(--u)*4);height:calc(var(--u)*4);min-width:30px;min-height:30px;padding:0;background:rgba(37,34,45,.6);border:2px solid var(--p);display:none}.rdy #fsb{display:block}#fsb svg{display:block;width:100%;height:100%;padding:12%}#fsb path{fill:none;stroke:var(--p);stroke-width:2.6}#fsb .c,.fs #fsb .o{display:none}.fs #fsb .c{display:inline}#fsb:active{background:var(--r)}
-.tc #fsb{width:calc(var(--u)*7);height:calc(var(--u)*7);min-width:40px;min-height:40px;border-radius:calc(var(--u)*1.2)}
+#fsb{position:absolute;right:calc(1.4% + env(safe-area-inset-right,0px));top:2.4%;z-index:60;width:calc(var(--u)*3.2);height:calc(var(--u)*3.2);min-width:26px;min-height:26px;padding:0;background:rgba(37,34,45,.6);border:2px solid var(--p);display:none}.rdy #fsb{display:block}#fsb svg{display:block;width:100%;height:100%;padding:12%}#fsb path{fill:none;stroke:var(--p);stroke-width:2.6}#fsb .c,.fs #fsb .o{display:none}.fs #fsb .c{display:inline}#fsb:active{background:var(--r)}
+.tc #fsb{width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);min-width:34px;min-height:34px;border-radius:calc(var(--u)*1.2)}
 #fsh{position:absolute;right:2%;top:16%;z-index:61;background:var(--i);color:var(--p);padding:.6em 1em;opacity:0}#fsh.go{animation:ts 4.5s both}.log{right:calc(3% + max(calc(var(--u)*6),44px));}
 #rot{padding:0 8vw;justify-items:center}#rot button{margin-top:1em;background:var(--r);color:var(--p);border:2px solid var(--p);border-radius:3vw;padding:1.1em 1.6em;font-size:max(5vw,18px)}#rot button:active{filter:brightness(1.4)}#rot small{font-size:max(3.4vw,12px);font-weight:500;opacity:.8;line-height:1.6}
 #yell.d{left:calc(4% + var(--sl,0px) + var(--u)*32);right:4%}.tc #yell.d{top:9%;right:calc(var(--u)*9 + var(--sr))}
@@ -172,11 +172,11 @@ body.awk::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
 .tc .vs .th{aspect-ratio:16/6.4}.tc .vid .vs{gap:1em}
 .tc #recm{bottom:3%;left:33%;max-width:22.5%;white-space:normal;line-height:1.4;box-sizing:border-box}.tc #recm i{flex:none}
 #wxe,.tc #wxe{left:auto;right:12.8%;top:5.2%;text-align:right}.tc #wxe{right:calc(12.8% + var(--sr,0px))}
-#live{position:absolute;right:calc(12.8% + var(--sr,0px));top:10%;width:calc(var(--u)*27);text-align:right;font-size:calc(var(--u)*1.7);text-shadow:0 .06em 0 rgba(37,34,45,.85),0 0 .4em rgba(37,34,45,.6)}#live.off{display:none}#live p{margin:0 0 .2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#live .a{display:flex;justify-content:flex-end;align-items:center;gap:.5em;font-variant-numeric:tabular-nums}#live .a i{width:.7em;height:.7em;border-radius:50%;background:#ff3a28}#live .a b{color:#fff6e6;font-size:.85em;background:#d8281c;padding:.05em .5em .1em;letter-spacing:.06em;text-shadow:none}#live .a em{font-style:normal;font-size:.8em}#live .up span,#live .up em{color:#ffd76a}#live .dn span,#live .dn em{color:#8fc4e8}#live .y.go{animation:lvy 1.4s both}@keyframes lvy{0%,50%{color:#ffd76a}100%{color:inherit}}#live .c{font-size:.86em}#live .c small{opacity:.75;margin-right:.7em;font-size:.9em}#live .c.go{animation:lvc .3s both}@keyframes lvc{from{opacity:0;translate:0 .6em}}
+#live{position:absolute;right:calc(1.4% + var(--sr,0px));top:10%;width:calc(var(--u)*27);text-align:right;font-size:calc(var(--u)*1.7);text-shadow:0 .06em 0 rgba(37,34,45,.85),0 0 .4em rgba(37,34,45,.6)}#live.off{display:none}#live p{margin:0 0 .2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#live .a{display:flex;justify-content:flex-end;align-items:center;gap:.5em;font-variant-numeric:tabular-nums}#live .a i{width:.7em;height:.7em;border-radius:50%;background:#ff3a28}#live .a b{color:#fff6e6;font-size:.85em;background:#d8281c;padding:.05em .5em .1em;letter-spacing:.06em;text-shadow:none}#live .a em{font-style:normal;font-size:.8em}#live .up span,#live .up em{color:#ffd76a}#live .dn span,#live .dn em{color:#8fc4e8}#live .y.go{animation:lvy 1.4s both}@keyframes lvy{0%,50%{color:#ffd76a}100%{color:inherit}}#live .c{font-size:.86em}#live .c small{opacity:.75;margin-right:.7em;font-size:.9em}#live .c p{margin:0;line-height:1.42}#live .c p.go{animation:lvc .3s both}@keyframes lvc{from{opacity:0;translate:0 .6em}}
 body:has(#order.on) #live{visibility:hidden}
-#live{width:auto;max-width:calc(var(--u)*30);box-sizing:border-box;padding:.35em .7em .3em;background:rgba(37,34,45,.62)}#live p:last-child{margin:0}.tc #live{top:12%;font-size:max(calc(var(--u)*1.7),11px)}#ui:has(#jz.on)~* #live .c,body:has(#jz.on) #live .c{display:none}body:not(.tc) #recm{top:48%}
-#live .c.an small{color:#ff9a8a;opacity:1}#live .c.fa small{color:#9fd8ff;opacity:1}
-#boss.lv{top:31%!important}
+#live{width:auto;max-width:calc(var(--u)*38);box-sizing:border-box}#live>p,#live .c p{width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 0 auto!important;padding:.08em .6em .12em;background:rgba(37,34,45,.62)}#live p:last-child{margin:0}.tc #live{top:calc(2.4% + max(34px,var(--u)*5.4) + var(--u)*.7);font-size:max(calc(var(--u)*1.7),11px)}#ui:has(#jz.on)~* #live .c,body:has(#jz.on) #live .c{display:none}body:not(.tc) #recm{top:48%}
+#live .c .lan small{color:#ff9a8a;opacity:1}#live .c .lfa small{color:#9fd8ff;opacity:1}
+#boss.lv{top:31%!important;left:20%}body:has(#live:not(.off)) #combo{right:calc(var(--u)*40 + 1.4% + var(--sr,0px));left:auto;top:21%}body:has(#live:not(.off)) #land{right:calc(var(--u)*40 + 1.4% + var(--sr,0px))}body:has(#live:not(.off)) #combo b{font-size:calc(var(--u)*5)}body:has(#live:not(.off)) #combo span{font-size:calc(var(--u)*1.7)}
 
 #rts .r{position:relative}#rts .r.nuk{border-color:#ffd34a}#rts .r small{display:block;font-size:calc(var(--u)*1.1);opacity:.75}#rts .r em{position:absolute;right:0;top:calc(var(--u)*-.6);font-style:normal;font-weight:700;font-size:calc(var(--u)*1.1);padding:.1em .5em;background:var(--r);color:#fff}#rts .r i.t{margin-top:.15em;font-weight:700}#rts .r i.t.p{color:#9fe39a}#rts .r i.t.m{color:#ffab8f}#rts .r.s i.t.p{color:#1f7a34}#rts .r.s i.t.m{color:#b8371c}#rts .r i.t.p::before{content:'＋'}#rts .r i.t.m::before{content:'－'}#rts .r i.sc{border-top:1px solid currentColor;padding-top:.2em}
 #rts.n4{grid-template-columns:calc(var(--u)*20) 1fr;width:calc(var(--u)*78)}
@@ -2826,8 +2826,8 @@ const rd2 = v => { const k = Math.pow(10, Math.max(0, Math.floor(Math.log10(Math
 const hapN = () => Math.max(0, (G.hap || []).length - lv('edit')), hapM = () => Math.max(.5, 1 - .1 * hapN());
 function hapShot(k, n) { if (!lv('cam') || G.mode !== 'play') return; const L = G.hap = G.hap || [], on = G.live && !G.live.hp.includes(k); if (L.includes(k) && !on || Math.random() > CAMP[lv('cam')]) return; if (on) lvHap(k); if (L.includes(k)) return; L.push(k); UI.rec('映りこんだ　' + n + '（伸びない）', 1); }
 function shot(k, v, t) {
-  if (!lv('cam') || G.mode !== 'play') return; v *= rtV(); G.shots = G.shots || {}; const c = G.shots[k] || 0, ct = ctClip(k, t) ? 1 : 0; if (c > 2) { if (G.live && Math.random() < CAMP[lv('cam')] * (ct ? CTCAM : 1)) lvHi(k, v, ct); return; } if (Math.random() > CAMP[lv('cam')] * (ct ? CTCAM : 1)) { if (ct) UI.rec(pickF(CTNG), 1); else if (v >= 20) UI.rec(pick(['録画ボタンを、押し忘れていた', '指しか、映っていない', 'レンズが、くもっていた', '電池切れ。神回だったのに']), 1); return; }
-  G.shots[k] = c + 1; const q = { k, v: v * Math.pow(.6, c), t, ct, img: null }; G.clips.push(q); G.snap = q; UI.rec(t); lvHi(k, v, ct); if (ct) dia('カメラに「' + t + '」が、映っていた。消しても、もどってくる'); }
+  if (!lv('cam') || G.mode !== 'play') return; v *= rtV(); G.shots = G.shots || {}; const c = G.shots[k] || 0, ct = ctClip(k, t) ? 1 : 0; if (c > 2) { if (G.live && Math.random() < CAMP[lv('cam')] * (ct ? CTCAM : 1)) lvHi(k, v, ct, t); return; } if (Math.random() > CAMP[lv('cam')] * (ct ? CTCAM : 1)) { if (ct) UI.rec(pickF(CTNG), 1); else if (v >= 20) UI.rec(pick(['録画ボタンを、押し忘れていた', '指しか、映っていない', 'レンズが、くもっていた', '電池切れ。神回だったのに']), 1); return; }
+  G.shots[k] = c + 1; const q = { k, v: v * Math.pow(.6, c), t, ct, img: null }; G.clips.push(q); G.snap = q; UI.rec(t); lvHi(k, v, ct, t); if (ct) dia('カメラに「' + t + '」が、映っていた。消しても、もどってくる'); }
 // grabbed right after a frame is drawn, while the picture still exists
 function snapNow() { const q = G.snap; if (!q) return; G.snap = null; try { const c = document.createElement('canvas'); c.width = 384; c.height = 216; c.getContext('2d').drawImage(document.getElementById('gl'), 0, 0, 384, 216); q.img = c.toDataURL('image/jpeg', .7); } catch (e) { } }
 const scQ = () => Math.min(50, 8 + (G.sce || 0) * .33), hiQ = L => L.slice().sort((a, b) => b.v - a.v).slice(0, 8).reduce((a, q, i) => a + q.v * [1, .7, .5, .35, .25, .2, .15, .1][i], 0);
@@ -2839,21 +2839,23 @@ const WINDS = [
   [2, () => SV.sky === 2 || SV.sky === 5, '雨の夜。眠れる音が、求められている'], [2, () => SV.sky > 5, '寒い夜。ふとんの中で、流し見される'], [2, () => dow() === 6, '日曜の夜。月曜から、目をそらしたい人が多い'], [2, () => dow() === 0, '月曜の夜。みんな、もう疲れている'], [2, () => seas() === 2 && dow() === 3, '秋の夜長。長い動画が、最後まで見られる']];
 const wind = () => { const h = (SV.days * 7919 + 13) % 100, L = WINDS.filter(q => q[1]()); return h < 25 || !L.length ? null : L[h % L.length]; };
 // 見込み。札に出す数字と、実際の計算は、同じ式を使う
+// 登録者の伸び。増えるほど、伸びは鈍る（kind 0 は、毎朝の再生から）
+const SUBR = [.008, .07, .05], subG = (v, k, sb = SV.sub) => Math.round(v * SUBR[k] / (1 + sb / 15000));
 function vEst(kind, Q, m = 1, ct = 0, bm = 1, auto = 0) {
   const sb = SV.sub, w = auto ? null : wind(), k = (1 + lv('edit') * .22) * [0, 1, 1.25, 1.6][lv('pc')] * m, W = w && w[0] === kind ? 1.5 : 1, B = auto || ct ? 1 : bore();
-  if (kind === 1) return { v: (40 + Q * 4 + sb * (.1 + Q / 350)) * k * (ct ? 1 : .67) * B, p: ct ? 1 : clamp((.03 + Q / 520) * bm * W * B, .02, .5), W };
+  if (kind === 1) return { v: (40 + Q * 4 + sb * (.1 + Q / 350)) * k * (ct ? 1 : .67) * B, p: ct ? 1 : clamp((.01 + Q / 1500) * bm * W * B, .01, .15), W };
   return { v: (60 + Q * 4 + sb * (.06 + Q / 270)) * k * .1, d: (60 + Q * 4 + sb * (.06 + Q / 270)) * k * .068 * W, p: 0, W };
 }
 function post(kind, Q, m = 1, ct = 0, bm = 1, t = '') {
   const S = SV, sb = S.sub, E_ = vEst(kind, Q, m, ct, bm, !t); let v = E_.v * (kind === 1 ? rnd(.6, 1.5) : rnd(.85, 1.2)), bz = 0, dy = 0;
   if (Math.random() < E_.p) { bz = 1; v = v * rnd(6, 14) + 500; S.bw = WAVE; } v = Math.round(Math.min(v, 6e6)); if (kind === 2) { dy = Math.round(E_.d * rnd(.9, 1.1)); fld().unshift({ t: t || (SCT() || [0, '【作業用】いつもの道'])[1], v: dy, n: FDAY }); }
-  if (t) S.fl = kind === 1 ? (S.fl || 0) + 1 : 0; const g = Math.round(v * (kind === 1 ? .08 : .056) / (1 + sb / 250000)), was = sb >= MON; S.sub += g; S.vw += v; S.vn++; const y = was ? Math.round(v * .32) : 0; S.money += y; S.cin += y; S.earned += y; S.vy += y;
+  if (t) S.fl = kind === 1 ? (S.fl || 0) + 1 : 0; const g = subG(v, kind), was = sb >= MON; S.sub += g; S.vw += v; S.vn++; const y = was ? Math.round(v * .32) : 0; S.money += y; S.cin += y; S.earned += y; S.vy += y;
   const sh = [[1e6, '金の盾'], [1e5, '銀の盾'], [1e4, '一万人の感謝状'], [MON, '収益化の審査、通過']].find(q => sb < q[0] && S.sub >= q[0]); return { v, g, y, bz, dy, sh: sh && sh[1] };
 }
 // 毎朝の再生。前の版の動画（tail）も、そのまま細く続く
 function tailPay() {
   const S = SV, L = fld(); if (!S.tail && !L.length) { S.ty = 0; if (S.bw > 0) S.bw--; return; } S.tail = (S.tail || 0) * .965; let v = S.tail; const w = wavX(); for (const q of L) { const n = q.v * w; v += n; q.n--; const o = S.vids.find(a => a.t === q.t); if (o) o.v += Math.round(n); } S.fld = L.filter(q => q.n > 0); if (S.bw > 0) S.bw--;
-  S.vw += Math.round(v); S.sub += Math.round(v * .01); const y = S.sub >= MON ? Math.round(v * .32) : 0; S.ty = y; S.money += y; S.cin += y; S.earned += y; S.vy += y;
+  S.vw += Math.round(v); S.sub += subG(v, 0); const y = S.sub >= MON ? Math.round(v * .32) : 0; S.ty = y; S.money += y; S.cin += y; S.earned += y; S.vy += y;
 }
 const TAG = ['【神回】', '【実録】', '【無編集】', '【検証】', '【閲覧注意】', '【悲報】'];
 const SCT = () => { const q = SEASON[seas()].n, w = SKY_[SV.sky].n; const L = [['v_run', `【作業用】${q}の道を、ただ走るだけ`], ['v_veh', `${w}の街を${V_().n}で流す　字幕なし`], ['v_slp', `【睡眠用】配達員と走る ${q}の街`], ['v_qui', `鳴らない日の、いい景色（${w}）`], ['v_snd', `【環境音】${w}の街と、${V_().n}の音だけ`]].filter(a => !dup(a[0], a[1])); return pick(L); };
@@ -2877,9 +2879,9 @@ Object.assign(UIX, {
   rec(t, ng) { const e = this.rcE = this.rcE || $('<div id="recm"><i></i><b></b></div>'); e.lastElementChild.textContent = ng ? t : '撮れ高　' + t; e.className = ng ? 'ng' : ''; re(e); },
   // 夜の編集
   video(o) {
-    const A_ = G.clips.slice().sort((a, b) => (b.ct || 0) - (a.ct || 0) || b.v - a.v), L = A_.filter(c => !dup(clipK(c), c.t)), cut = A_.length - L.length, top = L[0], hq = hiQ(L), sq = scQ(), star = q => '★'.repeat(clamp(Math.round(q / 18) + 1, 1, 5)), th = (i, t) => `<div class="th" ${i ? `style="background-image:url(${i})"` : ''}><b>${t}</b></div>`, hn = hapN(), hl = (G.hap || []).length, hp = Math.round(100 - hapM() * 100), ht = top ? (top.ct ? '【閲覧注意】' : pick(TAG)) + top.t : '', [sk, st] = SCT(), bm = Math.max(.2, 1 - .08 * hn), wd = wind(), mo = SV.sub >= MON, un = v => mo ? '約' + yen(rd2(v * .32)) : '約' + man(rd2(v)) + '回', card = (k, Q, ct, h) => { const e = vEst(k, Q, ct ? 1 : hapM(), ct, bm), r = (a, b, c = '') => `<i class="${c}"><u>${a}</u>${b}</i>`; return `<em class="tg${k}">${k === 1 ? 'バズ狙い' : '長期再生'}</em>${ct ? '<em class="bzz">バズ確定</em>' : ''}${e.W > 1 && !ct ? '<em class="wnd">追い風</em>' : ''}　${h}</span><span class="vg">${k === 1 ? r('今夜', un(ct ? e.v * 10 : e.v)) + r('大当たり', ct ? '確定' : Math.round(e.p * 100) + '%で 約10倍', 'on') + r('明日から', 'なし', 'no') + r('登録者', '+' + man(rd2(e.v * (ct ? 10 : 1) * .08 / (1 + SV.sub / 250000))) + '人') : r('今夜', un(e.v), 'no') + r('大当たり', 'なし', 'no') + r('明日から', `毎朝 ${un(e.d)}×${FDAY}日`, 'on') + r('登録者', 'わずか', 'no')}`; }, f = Math.max(1, 5 - lv('pc') - (lv('edit') > 2 ? 1 : 0)), op = []; if (top) op.push([1, hq, ht, top.img, top.t, card(1, hq, top.ct, star(hq)), clipK(top), top.ct]); if ((G.sce || 0) > 12) op.push([2, sq, st, G.scImg, SEASON[seas()].n + 'の道', card(2, sq, 0, star(sq)), sk]);
+    const A_ = G.clips.slice().sort((a, b) => (b.ct || 0) - (a.ct || 0) || b.v - a.v), L = A_.filter(c => !dup(clipK(c), c.t)), cut = A_.length - L.length, top = L[0], hq = hiQ(L), sq = scQ(), star = q => '★'.repeat(clamp(Math.round(q / 18) + 1, 1, 5)), th = (i, t) => `<div class="th" ${i ? `style="background-image:url(${i})"` : ''}><b>${t}</b></div>`, hn = hapN(), hl = (G.hap || []).length, hp = Math.round(100 - hapM() * 100), ht = top ? (top.ct ? '【閲覧注意】' : pick(TAG)) + top.t : '', [sk, st] = SCT(), bm = Math.max(.2, 1 - .08 * hn), wd = wind(), mo = SV.sub >= MON, un = v => mo ? '約' + yen(rd2(v * .32)) : '約' + man(rd2(v)) + '回', card = (k, Q, ct, h) => { const e = vEst(k, Q, ct ? 1 : hapM(), ct, bm), r = (a, b, c = '') => `<i class="${c}"><u>${a}</u>${b}</i>`; return `<em class="tg${k}">${k === 1 ? 'バズ狙い' : '長期再生'}</em>${ct ? '<em class="bzz">バズ確定</em>' : ''}${e.W > 1 && !ct ? '<em class="wnd">追い風</em>' : ''}　${h}</span><span class="vg">${k === 1 ? r('今夜', un(ct ? e.v * 10 : e.v)) + r('大当たり', ct ? '確定' : Math.round(e.p * 100) + '%で 約10倍', 'on') + r('明日から', 'なし', 'no') + r('登録者', '+' + man(rd2(subG(e.v * (ct ? 10 : 1), 1))) + '人') : r('今夜', un(e.v), 'no') + r('大当たり', 'なし', 'no') + r('明日から', `毎朝 ${un(e.d)}×${FDAY}日`, 'on') + r('登録者', 'わずか', 'no')}`; }, f = Math.max(1, 5 - lv('pc') - (lv('edit') > 2 ? 1 : 0)), op = []; if (top) op.push([1, hq, ht, top.img, top.t, card(1, hq, top.ct, star(hq)), clipK(top), top.ct]); if ((G.sce || 0) > 12) op.push([2, sq, st, G.scImg, SEASON[seas()].n + 'の道', card(2, sq, 0, star(sq)), sk]);
     this.menu(`<div class="pan shp vid"><h2>きょうの動画<small>編集で 疲れ +${f}${fld().length ? `　／　育っている動画 ${fld().length}本、毎朝 ${un(fldV() * wavX())}${SV.bw > 0 ? '（バズの波で3倍）' : ''}` : ''}</small></h2>${wd ? `<p class="lead vw">追い風：${wd[2]}。<b>${wd[0] === 1 ? 'バズ狙いが、当たりやすい' : '長期再生の、毎朝の分が1.5倍'}</b></p>` : ''}<div class="vs">${op.map(q => `<button data-p>${th(q[3], q[4])}<b>${q[2]}</b><span>${q[5]}</span></button>`).join('')}</div>${op.length ? '' : `<p class="lead">${cut ? 'きょうの撮れ高は、最近の動画と同じ内容ばかりだ。' : 'きょうは、何も撮れていない。'}</p>`}${top && !top.ct && SV.fl ? `<p class="lead vh">バズ狙いが ${SV.fl}日つづいた。飽きられて、伸びも当たりも −${Math.round(100 - bore() * 100)}%。長期再生を一本はさむと、もどる。</p>` : ''}${hl ? `<p class="lead vh">幸せな光景が ${hl}件、映りこんだ。${hl > hn ? `編集で ${hl - hn}件、切りとった。` : ''}${hn ? `再生 −${hp}%、バズりにくい。${top && top.ct ? '（バズ確定は、別）' : ''}` : '再生への影響は、ない。'}</p>` : ''}${cut ? `<p class="lead vh">直近${NDUP}本と同じ内容の ${cut}本は、出せない。視聴者は、覚えている。</p>` : ''}<div class="rw"><button class="pb" data-a>投稿せずに寝る</button></div></div>`, null); this.mt += 500; const bed = () => this.after(night(0, o.early)); this.hk('[data-a]', () => { SV.fl = 0; bed(); });
-    this.hk('[data-p]', i => { const q = op[i], r = post(q[0], q[1], q[7] ? 1 : hapM(), q[7], bm, q[2]); SV.fat = Math.min(100, SV.fat + f); SV.vids = [{ k: q[6], t: q[2], v: r.v, y: r.y }, ...SV.vids].slice(0, 5); const pool = q[7] ? COM.ct : (q[0] === 2 ? COM.sc : COM.hi).concat(hn ? COM.hap : [], SV.sub < 200 ? COM.lo : [], COM.ng.slice(0, 3)), cs = []; while (cs.length < 3) { const c = pickF(pool); if (!cs.includes(c)) cs.push(c); } save(); SND.fan();
+    this.hk('[data-p]', i => { const q = op[i], r = post(q[0], q[1], q[7] ? 1 : hapM(), q[7], bm, q[2]); SV.fat = Math.min(100, SV.fat + f); SV.vids = [{ k: q[6], t: q[2], v: r.v, y: r.y }, ...SV.vids].slice(0, 5); const cs = cVid(q[0], q[0] === 2 ? '' : q[6], q[4], q[7], hn); save(); SND.fan();
       this.menu(`<div class="pan shp vid"><h2>${r.bz ? 'バズった！！' : '投稿した'}<small>${r.sh ? r.sh : 'みつおの出前チャンネル'}</small></h2><div class="vr">${th(q[3], q[4])}<div class="rs2"><p><span>${q[0] === 2 ? '今夜の再生' : '再生'}</span><b data-c="${r.v}">0回</b></p><p><span>登録者</span><b>+${man(r.g)}人（${man(SV.sub)}人）</b></p><p class="sum"><span>動画報酬</span><b>${SV.sub - r.g >= MON ? '+' + yen(r.y) : r.sh ? 'つぎの動画から' : '収益化まで あと' + Math.max(0, MON - SV.sub) + '人'}</b></p>${q[0] === 2 ? `<p class="sum"><span>明日から ${FDAY}日</span><b>毎朝 ${un(r.dy)}</b></p>` : ''}</div></div><p class="ttl">${q[2]}</p>${r.bz ? `<p class="lead vh wv">新しい視聴者が、チャンネルを掘りはじめた。${fld().length ? `これから3日、育っている動画 ${fld().length}本の毎朝の分が <b>3倍</b>` : '……長期再生の動画が、一本もない。みんな、帰っていった'}</p>` : ''}<div class="dia"><b>コメント</b>${cs.join('<br>')}</div><div class="rw"><button class="pb" data-a>寝る</button></div></div>`, null); this.mt += 600; this.hk('[data-a]', bed); const e = this.m.querySelector('[data-c]'), t0 = performance.now(), tk = () => { const u = sat((performance.now() - t0) / 1400); e.textContent = Math.round(r.v * easeOut(u)).toLocaleString('ja-JP') + '回'; if (u < 1 && e.isConnected) requestAnimationFrame(tk); }; tk(); if (r.sh) this.toast(r.sh + 'が届いた'); });
   },
   ch() {
@@ -3743,34 +3745,36 @@ const lvCap = () => Math.floor(SV.sub * LVMX), lvCan = () => chan() && SV.sub >=
 const LVN = ['こたつの民', '夜勤明け', '元配達員', '三階の住人', '受験生', '母', '現場監督', '深夜の主婦', '有給中', '社長（自称）', '猫の下僕', '終電の人'], LVNC = ['　　　', '海底より', '読めない名前', 'いあいあ', '夢の中の人'];
 const LVC = {
   st: ['きちゃ', '通知から来た', '仕事しろ（してる）', '顔より道を映して', '画面が酔う', '音量、風だけで草', '初見です。何の罰ですか'],
-  no: ['きょうも鳴らないね', '信号、長い', '人生の待ち時間を見てる', 'ラジオとして聞いてる', '主、前見て', 'いま逆走してなかった？', 'トイレ行ってきた。何も起きてなかった', '時給いくら？', '後ろの空がきれい', '作業用に最高', '応援してる。代わりたくはない'],
+  no: ['きょうも鳴らないね', '信号、長い', '人生の待ち時間を見てる', 'ラジオとして聞いてる', '主、前見て', 'いま逆走してなかった？', 'トイレ行ってきた。変化なし', '時給いくら？', '後ろの空がきれい', '作業用に最高', '応援してる。代わりたくはない'],
   hi: ['うおおおお', 'いまの何！？', '切り抜き班、頼む', '草', '神回', '声出た。職場なのに', '保険、入ってる？', '労災おりる？', 'これ無料で見ていいの？', 'もう一回やって'],
   ha: ['うしろ、幸せそう……', '急に現実を見せるな', 'つらいので落ちます', '主、目が死んだぞ', '比べちゃだめだ', '映すな映すな', '恋人が呼んでるので、また'],
   ct: ['だれか、画面の奥にいる', '視聴者数、おかしくない？', '部屋が、磯くさい', '読経やめて　……え、配信の音？', '目が合った', 'いあ　いあ', '落ちられない。閉じるボタンがない']
 };
 function lvSay(k, p = 1) { if (Math.random() > p) return; later(2.7, () => { if (!G.live || G.mode !== 'play' || UI.on() || G.nod > 0) return; if (hotP()) { if (G.time > (G.yf || 0)) { G.yl = 0; yell(k, 0, 1); } } else if (G.ph === 'cruise') { const s = voP(k, 1); if (s) { UI.mut(flat(s)); G.mt = Math.max(G.mt || 0, G.time + 9); } } }); }
-function lvCom(k, own) { const L = G.live; let s; if (L.w) L.wT = Math.max(L.wT, 2.2); do s = pick(LVC[k]); while (s === L.lc); L.lc = s; L.cT = rnd(5, 9); UI.lvCom(pick(own || (k === 'ct' ? LVNC : LVN)), s); }
+// 見どころのあとは、同じ話題が二つ三つ続く。人が多いほど、流れが速い
+function lvCom(k, E) { const L = G.live; if (L.w) L.wT = Math.max(L.wT, 2.2); if (k !== 'no' && k !== 'st') L.bq = { k, E, n: (k === 'ct' ? 3 : 1) + (Math.random() * 2 | 0) }; lvPut(k, E); }
+function lvPut(k, E) { const L = G.live, u = sat(L.v / Math.max(1, lvCap())); L.cT = L.bq && L.bq.n > 0 ? rnd(.8, 1.7) : rnd(3.4, 6) * lerp(1.15, .6, u); UI.lvCom(cNam(k), cLive(k, E)); }
 function lvDay() { G.live = null; G.lvT = lvCan() && Math.random() < LVP ? rnd(12.6, 15.6) : 0; UI.lvHud(); }
 function lvGo() { const n = SV.sub * .05 * rnd(.7, 1.3); G.live = { v: n, s: 0, y: 0, mx: 0, n: 0, h: 0, k: {}, hp: [], t: 0, cT: 2.2, lc: '', t0: G.clk }; G.lvT = 0; UI.big('生配信', '気まぐれ。告知なし。台本なし'); TA.sfx('ok'); UI.lvHud(); lvSay('lvS'); dia('気まぐれで、ライブ配信をした'); }
 // 見どころ: 人が増えて、増えた人数に応じて投げ銭が飛ぶ
-function lvHi(k, v, ct) {
+function lvHi(k, v, ct, t) {
   const L = G.live; if (!L) return; const c = L.k[k] || 0, q = v * Math.pow(.6, c); if (q < 4) return; L.k[k] = c + 1; const cap = lvCap(), a = L.v; L.v = Math.min(cap, ct ? Math.max(L.v, cap * rnd(.92, 1)) : L.v + (cap - L.v) * Math.min(.5, q * .0065)); L.mx = Math.max(L.mx, Math.round(L.v)); const y = lvTip(L.v, q); L.y += y; L.n++; G.q += y; L.up = L.v >= a ? 1 : 0; L.uT = 2.5;
-  later(.9, () => { if (G.live !== L || G.mode !== 'play') return; SND.chin(); UI.lvPay(y, ct ? pick(LVNC) : pick(LVN)); lvCom(ct ? 'ct' : 'hi'); }); lvSay(ct ? 'lvCt' : L.v > cap * .8 ? 'lvMax' : 'lvTip', ct ? 1 : .4);
+  later(.9, () => { if (G.live !== L || G.mode !== 'play') return; SND.chin(); UI.lvPay(y, ct ? pick(LVNC) : pick(LVN)); lvCom(ct ? 'ct' : 'hi', cEv(k, t, 1)); }); lvSay(ct ? 'lvCt' : L.v > cap * .8 ? 'lvMax' : 'lvTip', ct ? 1 : .4);
 }
 // 幸せな光景: 編集では消せない。人が減る
-function lvHap(k) { const L = G.live; if (!L || L.hp.includes(k)) return; L.hp.push(k); L.h++; L.v *= rnd(.68, .8); L.up = -1; L.uT = 2.5; later(.7, () => { if (G.live === L && G.mode === 'play') lvCom('ha'); }); lvSay('lvHa', .5); }
+function lvHap(k) { const L = G.live; if (!L || L.hp.includes(k)) return; L.hp.push(k); L.h++; L.v *= rnd(.68, .8); L.up = -1; L.uT = 2.5; later(.7, () => { if (G.live === L && G.mode === 'play') lvCom('ha', CHAP[k]); }); lvSay('lvHa', .5); }
 function liveStep(dt) {
   const L = G.live; if (!L) { if (G.lvT && G.clk >= G.lvT && G.ph === 'cruise' && G.pt > 1.5 && G.wait - G.pt > 3 && !UI.on() && !(G.nod > 0)) lvGo(); return; }
-  L.t += dt; const b = SV.sub * LVB; L.v = Math.min(lvCap(), L.v + (b - L.v) * (1 - Math.exp(-dt / (L.v < b ? 25 : 75))) + L.v * .012 * Math.sin(L.t * 1.7) * dt); L.s = damp(L.s, L.v, 1.8, dt); L.mx = Math.max(L.mx, Math.round(L.v)); L.uT = (L.uT || 0) - dt; if ((L.cT -= dt) < 0) lvCom(L.t < 14 ? 'st' : 'no'); lvFolk(dt); UI.lvHud();
+  L.t += dt; const b = SV.sub * LVB; L.v = Math.min(lvCap(), L.v + (b - L.v) * (1 - Math.exp(-dt / (L.v < b ? 25 : 75))) + L.v * .012 * Math.sin(L.t * 1.7) * dt); L.s = damp(L.s, L.v, 1.8, dt); L.mx = Math.max(L.mx, Math.round(L.v)); L.uT = (L.uT || 0) - dt; if ((L.cT -= dt) < 0) { const q = L.bq; if (q && q.n-- > 0) lvPut(q.k, q.E); else { L.bq = null; lvPut(L.t < 14 ? 'st' : 'no'); } } lvFolk(dt); UI.lvHud();
 }
 // 一日の終わり。登録者は、増えも減りもしない
 function lvEnd(o) { const L = G.live; if (!L) return; const S = SV; o.q -= L.y; o.lv = { y: L.y, mx: L.mx }; S.ln = (S.ln || 0) + 1; S.ly = (S.ly || 0) + L.y; S.lm = Math.max(S.lm || 0, L.mx); G.live = null; }
 // 巻いた日のぶん
 function lvAuto() { if (!lvCan() || Math.random() > LVP) return 0; const S = SV, n = 9 + (Math.random() * 9 | 0); let y = 0, mx = 0; for (let i = 0; i < n; i++) { const v = S.sub * rnd(.14, .5) * CAMP[lv('cam')]; mx = Math.max(mx, v); y += lvTip(v, rnd(12, 34)); } S.ln = (S.ln || 0) + 1; S.ly = (S.ly || 0) + y; S.lm = Math.max(S.lm || 0, Math.round(mx)); return y; }
 Object.assign(UIX, {
-  lvEl() { return this.lvE || (this.h.append(this.lvE = $('<div id="live" class="off"><p class="a"><i></i><b>LIVE</b><span></span><em></em></p><p class="y"></p><p class="c"></p></div>')), this.lvE); },
+  lvEl() { return this.lvE || (this.h.append(this.lvE = $('<div id="live" class="off"><p class="a"><i></i><b>LIVE</b><span></span><em></em></p><p class="y"></p><div class="c"></div></div>')), this.lvE); },
   lvHud() { const L = G.live, e = this.lvEl(); e.classList.toggle('off', !L); if (!L) { e.children[2].textContent = ''; this.lvK = ''; return; } const n = Math.round(L.s).toLocaleString('ja-JP') + '人', u = L.uT > 0 ? L.up : 0, k = n + u + L.y; if (k === this.lvK) return; this.lvK = k; const a = e.children[0]; a.children[2].textContent = n; a.children[3].textContent = u > 0 ? '▲' : u < 0 ? '▼' : ''; a.className = 'a' + (u > 0 ? ' up' : u < 0 ? ' dn' : ''); e.children[1].textContent = '投げ銭 ' + yen(L.y); },
-  lvCom(n, s, k = '') { const c = this.lvEl().children[2]; c.className = 'c ' + k; c.innerHTML = `<small>${n}</small>${s}`; re(c); },
+  lvCom(n, s, k = '') { const c = this.lvEl().children[2], p = $(`<p class="${k && 'l' + k}"><small>${n}</small>${s}</p>`); c.append(p); while (c.children.length > 5) c.firstChild.remove(); re(p); },
   lvPay(y, n) { const e = this.lvEl().children[1]; this.toast(`投げ銭 +${yen(y)}　${n.trim() || '（名前がない）'}さん`); re(e); }
 });
 more({
@@ -4451,7 +4455,7 @@ const LVW = [
   ['みつおより俺が上', '何が？', '身長', '何センチ？', '言わない', 'じゃあ下だな'],
   ['1ミリも面白くない', '2ミリは？', '2ミリもない', '3ミリは？', '……3ミリはある', 'あるんかい']
 ];
-function lvWar(now) { const L = G.live; if (!L || L.w || L.wN && L.t < L.wN && !now) return; let i; do i = Math.random() * LVW.length | 0; while ((L.wl = L.wl || []).includes(i)); L.wl.push(i); if (L.wl.length > 8) L.wl.shift(); L.w = { q: LVW[i], i: 0, a: pick(LVAN), b: pick(LVVN) }; L.wT = now ? 3.2 : .3; L.wN = L.t + rnd(38, 60); }
+function lvWar(now) { const L = G.live; if (!L || L.w || L.wN && L.t < L.wN && !now) return; let i; do i = Math.random() * LVW.length | 0; while ((L.wl = L.wl || []).includes(i)); L.wl.push(i); if (L.wl.length > 24) L.wl.shift(); const X = CWARX.filter(r => r[0]() && !L.wl.includes(r[1])), x = X.length && Math.random() < .4 ? pick(X)[1] : null; if (x) L.wl.push(x); L.w = { q: x || LVW[i], i: 0, a: pick(LVAN), b: pick(LVVN) }; L.wT = now ? 3.2 : .3; L.wN = L.t + rnd(38, 60); }
 function lvWarStep(dt) {
   const L = G.live, W = L.w; if (!W) { if (!L.wN) L.wN = 22; if (L.t > L.wN) lvWar(); return; } L.cT = Math.max(L.cT, 1.5); if ((L.wT -= dt) > 0 || UI.on()) return;
   if (W.i >= W.q.length) { L.w = null; L.cT = rnd(3, 5); if (Math.random() < .45) lvSay('lvW'); return; } const s = W.q[W.i]; UI.lvCom(W.i % 2 ? W.b : W.a, s, W.i % 2 ? 'fa' : 'an'); W.i++; L.wT = 2.1 + s.length * .07;
@@ -5483,6 +5487,253 @@ more({
 const kinTag = k => { const q = SV.kn; if (!q) return ''; const t = []; if (q.s[k]) t.push('店「' + KINS[k][1] + '」'); if (q.h[k]) t.push('住処「' + KINH[k][0] + '」'); if (k === 'zashi' && q.z) t.push('みつおの部屋に、同居中'); else if (q.nb === k && q.nh === SV.h) t.push('みつおの、お隣さん'); return t.length ? '<span>' + t.join('　') + '</span>' : ''; };
 
 
+// ==== 69zzzzzzze_com.js
+// ───────── コメント欄: 季節、時節、天気、時刻、場所、乗り物、出来事ごと ─────────
+// 一行を「|」で区切る。左がライブ、右が動画。{車}{街}{季}{天}{曜}{日} は、その時のものに変わる
+const cL = s => s ? s.split('|') : [], sD = (s, a, b) => () => seas() === s && SV.day >= a && SV.day <= b, hR = (a, b) => () => G.clk >= a && G.clk < b, sK = (...a) => () => a.includes(SV.sky), vJ = j => () => (V_().j || V_().i) === j, phs = (...a) => () => a.includes(G.ph);
+// [重み, 条件, ライブ, 動画]
+const CTXC = [
+  // 季節
+  [2, () => seas() === 0, '桜、映った。いま映った|花粉で画面が見えない|春なのに、顔が真冬|新生活、始めました（視聴の）|花びら、顔に貼りついてるぞ|虫が起きる季節。主も起きてる|春眠中。音だけ聞いてる|風、あったかそう|ツバメのほうが速い|くしゃみ、マイクに入った', '春の道、きれい。運転は冬みたいに険しい|桜の下を真顔で通りすぎる人、初めて見た|花粉症なので、目を閉じて聞きました|新生活のおともにします。参考にはしません|花見の席より、この動画のほうが盛り上がった|春はあけぼの。主は、まだ配達'],
+  [2, () => seas() === 1, 'セミの声、入ってる|こっちは冷房27度です。すまん|日焼け止め、塗った？|麦茶飲みながら見てる|アスファルト、ゆらゆらしてる|ヘルメットの中、蒸し風呂では|夏休みだから、昼から見てる|自由研究にしていいですか|蚊、映ってる。刺されてる|氷、全部とけたんじゃない？', '夏休みの自由研究で、みつおを観察しました|画面から熱気が来る。冷房を下げた|セミと主、どっちが必死か分からない|麦茶を三杯飲んだ。見てるだけなのに|夏の思い出が、この動画だけになりました|日焼けの跡が、ヘルメットの形で笑う'],
+  [2, () => seas() === 2, '紅葉、きれいだな。前見て|焼き芋の声、入ってる|食欲の秋を、運ぶ側の人|ちょうどいい気温で、うらやましい|落ち葉、すべるぞ|夜が長い。配信も長い|新米の季節だ。運んでる？|秋の空、高い。時給は低い|虫の声が、BGMになってる|もう長袖か。早いな', '紅葉がきれいで、内容が頭に入らない|読書の秋に、コメント欄を読んでいる|芋の匂いがする。気のせいか|秋の夜長に、三周しました|食欲の秋なので、途中で出前を頼みました|落ち葉より、くるくる回ってた'],
+  [2, () => seas() === 3, '息、白い|こたつから失礼します|手袋、穴あいてない？|みかん三個目|見てるだけで寒い|鼻、赤いぞ|日が落ちるの、早いな|布団から出ずに応援してる|その薄着、正気か|湯気が、ごちそうに見える', 'こたつで見ています。出られません。応援はします|主の吐く息だけで、寒さが伝わる|暖房を一度上げました。主のぶんも|みかんの皮で、いいねを作りました|冬の配達員は、全員えらい。主も一応えらい|見終わったら、指先が冷えていた'],
+  // 時節: 春
+  [5, sD(0, 1, 9), '卒業式、終わりました|第二ボタン、余ってます|仰げば尊し歌いながら見てる|みつおは何を卒業したの|今日で制服、最後です', '卒業しました。みつおの動画は、卒業できませんでした|答辞で、みつおの話をしました|第二ボタンより、クーポンがほしい|人生の卒業式は、まだ先でいい'],
+  [5, sD(0, 10, 15), '入学しました。初配信です|新入社員です。もう帰りたい|名刺の渡し方、教えて|スーツで見てる。会議中|歓迎会、断ってここにいる', '新社会人です。研修より、ためになった|入社式の夜に見ました。少し安心しました|友だちが百人できないので、登録しました|自己紹介で、好きな人は「みつお」と言いました'],
+  [5, sD(0, 24, 30), '連休です。家から出ません|渋滞の車内から見てる|どこも混んでる。ここは空いてる|連休も働くの、えらい|帰省の電車、立ったまま見てる', '渋滞が三十キロ。この動画を四周しました|連休の思い出、みつお|旅行に行かず、みつおの道を旅しました|実家で流したら、親戚が全員だまった'],
+  // 夏
+  [5, sD(1, 1, 7), '短冊に「みつお 無事故」と書いた|笹、映った？|織姫と彦星より、会えない客|願い事、保険証がほしい|梅雨、まだ明けないの', '短冊に「登録者が増えますように」と書いてあげました|織姫です。彦星が、これを見ていて来ません|天の川も、近道で渡りそう'],
+  [5, sD(1, 8, 20), '花火の音、入ってない？|浴衣で見てます。一人で|かき氷食べながら見てる|屋台の匂い、うらやましい|金魚に、みつおと名づけた', '花火より、必殺のほうが派手だった|夏祭りの焼きそば、この人が運んでいた|浴衣の人たちの横を、汗だくで通る姿が忘れられない|金魚すくいより、みつおを救いたい'],
+  [5, sD(1, 21, 30), '宿題、終わってない|読書感想文、これで書く|お盆で帰省中。足はないです|夏が終わる。主は終わらない|きゅうりの馬より、速い', '宿題が終わらないので、これを五回見ました|感想文の題は「みつおを見て」にしました|先祖と一緒に見ました。先祖が笑っていました|夏の終わりに見る動画ではない。さみしくなった'],
+  // 秋
+  [5, sD(2, 1, 8), '台風、そっち大丈夫？|防災袋に、みつおの動画を入れた|月見団子を食べながら|お月さま、映ってる|運動会の練習で、くたくた', '運動会の徒競走で流したら、全員の足が速くなった|月見の夜に、月ではなく画面を見ていた|うさぎも、餅つきをやめて見ていそう'],
+  [5, sD(2, 18, 25), 'お菓子くれなきゃ低評価|仮装、みつおで行きます|カボチャかぶって見てる|仮装じゃなくて、素でそれ？|魔女が出前を頼む日', '仮装の優勝は「みつお」でした。本人は、来ませんでした|お菓子をくれないと、いたずらより先に寝ます|仮装の行列に、主だけ仕事着で混ざってて泣いた|カボチャより、中身が空っぽな財布'],
+  [5, sD(2, 26, 30), 'もう年末の広告が出てる|手帳、来年の買った|鍋の季節。鍋を運ぶ季節|勤労感謝って、だれに言えば|そろそろコート出す', '勤労感謝の日の、教材にしてほしい|来年の手帳の一日目に「みつおを見る」と書いた|鍋を運ぶ人の顔に、だしが出ていた'],
+  // 冬
+  [5, sD(3, 1, 5), 'あけましておめでとう。働くな|餅を焼きながら見てる|おみくじ、凶でした|初詣の列より、店の列が長い|初笑いです|お年玉、投げます', '初笑いを、ありがとうございます|書き初めに「配達完了」と書きました|おみくじに「動画を見て寝よ」とあったので、来ました|お年玉で、出前を頼みます。みつおで'],
+  [5, sD(3, 11, 16), 'チョコ、画面に投げた|今年もゼロ個です。仲間です|チョコの配達、つらくない？|義理でいいから、くれ|箱の中身、チョコだろ。知ってる', 'チョコを運ぶ人が、いちばんチョコから遠い|今年は、自分に買いました。みつおのぶんも、自分で食べました|届いたチョコの箱が、必殺で少し割れていた。愛も割れた'],
+  [6, sD(3, 18, 25), 'クリスマスに見る配信ではない|サンタより、荷物が多い|予定？ この配信ですが|ケーキ、横にするなよ|トナカイ、入れたら？|ぼっち勢、点呼。いち、に', 'サンタの正体を、知ってしまった。時給は、もっと知りたくない|聖夜に見る内容ではない。最高でした|ケーキを、無傷で運んだところで泣いた|予定がないので見ました。予定ができました。明日も見ます|鈴の音がすると思ったら、検問だった'],
+  [5, sD(3, 26, 30), '仕事納めました。主は？|大掃除から逃げてきた|そば、のびる前に届けて|今年の漢字「み」|除夜の鐘、百八回じゃ足りない', '年越しそばを待ちながら見ています。遅いです。……みつおか？|今年いちばん見た顔が、みつおでした|大掃除の手が、三時間止まりました|煩悩と一緒に、検問も払ってほしい'],
+  // 天気
+  [4, sK(0), '天気だけは、最高|洗濯日和だ。干してから来た|空、広いな|日なたの猫になりたい', '空の青さと、顔色の青さが同じ|晴れた日に、部屋で見ています。すみません'],
+  [3, sK(1), 'どんより。主と同じ色|傘、持った？|くもりのほうが、画面は見やすい|雲、多いな', 'くもり空が、主の心の天気に見える|直射日光がないぶん、現実がよく見える'],
+  [5, sK(2), 'レンズに雨つぶ|ワイパーほしいな、配信に|ぬれた靴下、地獄|雨の音で寝そう|カッパの意味、ある？|雨の日に頼んでごめん', '雨の音がよくて、眠れました。主は、ずぶぬれでした|雨の日に注文したことを、反省しました。また頼みます|水もしたたる、ただの人|靴下の替えを送りたい'],
+  [5, sK(3), '水、飲んで|塩、なめて|暑すぎて配信が溶けてる|猛暑日に外にいるの、主だけ|目玉焼き、焼けそう|たのむから日陰に入れ', '画面の前で、水を飲みました。主も飲んでください|こんな暑い日に、熱いラーメンを頼んだ者です|猛暑の中の「お待たせしました」に、拝みました'],
+  [4, sK(4), '雨インセ、出てるの？ 晴れてるけど|空、見て。運営|傘さしてる人、いないが|天気予報より、報酬が先に降った', '晴れているのに、雨の割増。運営にも、心の雨があるのか|てるてる坊主が、混乱している'],
+  [6, sK(5), '帰れ。いや帰って|看板、飛んでった|配信してる場合か|主も飛びそう|命令します。家にいて|避難の放送、入ってるぞ', '台風の日の動画は、心配で笑えない。笑った|飛んできた看板を、よけながら謝っていて泣いた|これを見て、台風の日は頼まないと決めました'],
+  [5, sK(6), '雪だ。きれい。転ぶなよ|わだち、そこすべる|雪だるま、映った|手、感覚ある？|白すぎて、画面が保存中かと|長靴はいて', '雪景色が美しい。人だけが、美しくない|転ばなかっただけで、拍手しました|雪の日の一件は、三件に数えてあげてほしい'],
+  [5, sK(7), '鼻水、凍ってない？|氷点下で屋根なし、正気か|カイロ、投げたい|声、ふるえてる|画面に霜がおりた', '寒波の中で「あったかいうちに」と言う人が、いちばん冷たい|カイロの箱を買いました。送り先が、分かりません'],
+  // 時刻
+  [3, hR(12, 14), '昼休みに見てる|昼めし、これから？|午後の会議、始まるまで見る|食後の眠気と、戦ってる', ''],
+  [3, hR(14, 16.5), '三時のおやつ中|下校中です|いちばん眠い時間|会議中。音は切ってる|洗濯物、取りこんでくる', ''],
+  [4, hR(16.5, 18.5), '夕焼け、すごい色|定時です。帰りながら見る|夕飯の匂いがする時間|西日、まぶしくない？|カラスが帰るぞ。主は？', ''],
+  [4, hR(18.5, 21), 'ただいま。まだやってた|夕飯食べながら見てる|夜景、きれい。働いてるけど|頼んだ出前が、遅い。もしや|風呂わいた。あとで見る', ''],
+  [5, hR(21, 30), 'もう寝なさい|明日も早いので落ちます。あと五分|夜食、頼みたくなった|布団の中です|こんな時間まで、おつかれ|あと五分が、一時間たった', ''],
+  // 曜日
+  [2, () => dow() === 0, '月曜です。帰りたい|月曜がこっちを見てる|週の初めに見る顔ではない', '月曜の朝が怖くて見ました。もっと怖いものがありました|月曜をやめたい。主は、曜日がなさそう'],
+  [2, () => dow() === 2, '水曜。まだ半分|週のまん中、だれてる|ノー残業デーです。主は？', '水曜の夜は、これで折り返します'],
+  [2, () => dow() === 4, '金曜！ 飲みながら見る|花の金曜に、花を運ぶ男|明日休みだから、最後まで見る', '金曜の夜に、いちばん働いている人を見た|花金の「花」を、主にも分けたい'],
+  [2, () => dow() > 4, '休日に、休まない男|昼まで寝てた。すまん|家族で見てます。子が泣いた|予定がないので、予定になった', '休みの日に、休んでいない人を見て休みました|家族で見ました。父だけが、泣いていました'],
+  // 日付
+  [4, () => SV.day === 25, '給料日です。投げます|給料日なので、出前とった|今日だけ、金持ち', '給料日に見ると、少しだけ上から見られる。五日で並びます'],
+  [3, () => SV.day > 17 && SV.day < 25, '給料日前。もやしです|投げ銭できない。気持ちを投げる|財布が、みつおになった', '給料日前なので、いいねだけ置いていきます|もやし炒めを食べながら見ました。仲間です'],
+  [3, () => SV.day > 27, '月末です。しめきりです|家賃、払った？|請求書が、連れだって来る', '月末の顔をしている。家賃の顔とも言う'],
+  [2, () => SV.day < 4, '新しい月。同じ主|今月こそ、転職しろ|月初の目標、生存', '新しい月の一本目に、これを選びました。先が思いやられます'],
+  [3, () => moon_() > 12 && moon_() < 17, '月、まん丸|満月だ。何か出るぞ|うちの犬が、画面に吠えてる', '満月の夜の動画は、写りこむものが一つ多い'],
+  // 場所
+  [3, () => G.z === 0, '桜通りだ。地元です|瓦屋根、いいな|この角の店、うまいよ', '桜通り、祖母の家の前を通りました。祖母が手を振っていました|この道、通学路でした。今は、検問があるんですね'],
+  [3, () => G.z === 1, '提灯横丁！ 腹へった|焼き鳥の煙、かぶってる|いま、うちの店が映った|酔っぱらいに注意', '提灯横丁で飲んでいたら、横を何かが通りました。これでした|煙の匂いまで、伝わってくる'],
+  [3, () => G.z === 2, '新都心だ。ビル高い|そのビルの窓から見てるよ|タワマンは、やめとけ|入館証、また聞かれるぞ', '新都心で働いています。窓から見えた炎は、これでしたか|ガラス張りの街に、生活感が走っている'],
+  [3, () => G.z === 3, '向日葵台、いいところだよ|田んぼしかない。最高|畑から手を振ってます|踏切、長いよここ', '向日葵台に住んでいます。事件が起きたのは、二十年ぶりです|のどかな道に、のどかじゃない人'],
+  [3, () => G.z === 4, '海だ！|潮風で、麺のびるぞ|カモメ、出前をねらってる|サボって泳ごう', '港の猫が、箱を目で追っていた。気持ちは分かる|海がきれい。主は、一度も見ていない'],
+  [3, () => G.z === 5, '橋の上、風すごそう|景色最高。落ちるなよ|湾岸で、その速度はだめ|海の上なのに、配達中', '湾岸大橋の夕景、壁紙にしました。主は、切り取りました|橋の上に、届け先はないのでは'],
+  [3, () => G.z === 6, 'もみじ坂、きつそう|坂の上に住んですみません|太もも、限界では|景色はいい。足は終わる', '坂の上に住む者です。いつも、すみません。また頼みます|もみじより、太ももが赤い'],
+  [3, () => G.z === 7, '雪見町だ。寒そう|温泉、寄って|湯気が、ごちそう|冷めるの早いぞ、そこ', '雪見町の宿で働いています。次は、入っていってください|雪の中で光る、赤い箱。きれいだった'],
+  [3, () => G.z === 8, '湖だ。何か浮いてない？|水面、鏡みたい|湖畔でお茶したい。主は無理|ボート、乗らないの', '湖に映った主が、本物より元気そうだった|湖畔の家です。ラーメンを頼む景色では、ありませんでした'],
+  // 状況（ライブ）
+  [5, phs('cruise'), '鳴らないね|鳴らない音を、聞く会|鳴れ|鳴るな。このままがいい|主、鼻歌うたってる？|いまの信号、三回目|ドライブ配信だと思えば|この時間が、いちばん好き|端末、電源入ってる？|無給の観光|うちが頼もうか？|いま頼んだ。来るかな', ''],
+  [5, phs('rush', 'run'), '速い速い速い|いま、何か飛んできた|それ、うちの夕飯では|箱の中、だいじょうぶ？|右！ 右！|左！ いや右！|道交法、読んだ？|酔ってきた|画面、かたむいてる|箱、揺らすなよ|いま、誰かはねた？　箱か|カーブで声が出た', ''],
+  [6, phs('get', 'cook', 'melee', 'park'), '店だ。何の店？|まだ出来てないやつだ|店員さん、目が死んでる|列、長いな|匂いがほしい。配信に|並んでる人、全員強そう|店の前で暴れるな|早く作ってあげて', ''],
+  [6, phs('arrive', 'door', 'drop'), 'ピンポン、押した？|客、出てこないパターン|置き配で頼む|部屋番号、書いといてよ|オートロックだ。終わった|「あ、そこ置いといて」|今回は、人間が出るかな', ''],
+  [7, () => star() > 0, '手配されてる人の配信|警察の人も見てる？|通報しました。いいねも押しました|サイレン、BGMじゃなかった|自首配信に切りかえよう|逃げてるの？ 届けてるの？|弁護士です。無理です', '手配中の人の動画に、高評価を押してしまった。共犯ですか|警察学校の教材で見ました|サイレンが、いい低音だった'],
+  [5, () => star() > 3, '星、多くない？ 評価なら最高|ヘリの音がする|これは、もうだめ|国を相手に、ラーメンを守る男', '星五つ。飯の評価なら、名店だった|戦車が出てきた所で、出前だと思い出した'],
+  [5, () => SV.fat > 70, '主、休め|目の下、真っ黒|声が、かすれてる|寝たの、いつ？|ふらついてる。ほんとに', '編集で隠しきれない、くまがある|寝てください。続きは、寝てからでいいです'],
+  [4, () => SV.money < 5000, '家賃、払えるの？|残高、映ってた|主、昼めし抜いたな', '残高が映りこんでいました。広告、最後まで見ました'],
+  [3, () => SV.sub > 1e4, '一万人いて、この運転|古参ぶっていい？|同時に、こんなにいるのか|初見さん、ようこそ。帰るな', '登録者が増えても、昼めしは変わっていない|一万人いて、だれも止めない|有名になったのに、検問は顔パスにならない'],
+  [3, () => SV.sub > 1e5, '十万人が、信号待ちを見てる|盾、玄関に飾った？|もう配達しなくていいのでは', '盾より、休みをあげたい|十万人に見守られて、道に迷っている'],
+  [2, () => SV.cyc > 4, 'もう一年以上、見てる|髪、のびたな|去年も、この道で見た', '去年の今ごろも、見ていました。おたがい、変わりませんね'],
+  [2, () => G.live && G.live.v > lvCap() * .7, 'コメント、速い|人、多いな|迷子になりそう|祭り会場はここ？|切り抜き班、全員起きろ', ''],
+  [2, () => G.live && G.live.t > 150, 'まだやってた|トイレ行けた？|電池、もつ？|長時間労働を、長時間見る', '']
+];
+// 乗り物
+const CVEH = {
+  0: ['ママチャリなのに、その速度|カゴ、曲がってない？|チェーンが泣いてる|前カゴに夢を入れろ|ベル、鳴らして', 'ママチャリへの信頼が、変わりました|母のママチャリは、こうは走らない|ギアが一枚なのに、人生は三枚目'],
+  1: ['電池、あと何％？|充電器、差しっぱなしで来た|アシストより、休みがほしい|坂で笑ってる。電動だ', '電池が切れた瞬間の顔を、待ち受けにしました|文明の力で、昼めし代を稼いでいる'],
+  2: ['いい音。古いけど|煙、出てない？|エンジン一発でかかった。えらい|その原付、祖父と同い年', '音で「二速、入ってない」と分かってしまった。整備士です|前の持ち主です。まだ走っていて、泣きました'],
+  3: ['大型だ。別人みたい|音で窓がゆれた|免許、持ってたのか|出前に、排気量はいらない', '大型に乗っても、猫背は直らなかった|この音で来て「お箸はいりますか」は反則'],
+  4: ['屋根だ！ 屋根がある|冷房つけた？|助手席、箱が座ってる|シートベルト、箱にもしてる', '屋根があるだけで、泣いている大人を初めて見た|助手席に箱。後部座席に、思い出'],
+  5: ['軽バン、業者の顔だ|荷室、ほぼ空では|もう運送会社|後ろで寝られるな', '軽バンの中が、家より片づいていた|積載量に対して、丼が一つ'],
+  ahiru: ['アヒルと目が合った|こいでる？ 陸を？|アヒル、まばたきした？', '公園のボート小屋の者です。返してください|アヒルのほうが、主より堂々としている'],
+  tako: ['糸、だれが持ってるの|風まかせの配達|空路だ', '糸の先に、だれもいなかった|正月の遊びで、生計を立てるな'],
+  miko: ['わっしょい|担いでる人、だれ？|神様、乗ってる？', '神様です。降ろしてください|地元の祭りより、人が集まっていた'],
+  inu: ['犬、かわいい。以上|犬に時給を出せ|全員いい子', '犬しか見ていない。主、いましたか|犬の昼めしが、主より豪華で安心した'],
+  rocket: ['椅子の意味を考えろ|点火すな|着陸は、どうするの', '事務用品の限界を、超えている|総務部です。備品の持ち出しは、届けが必要です'],
+  tank: ['玄関先に、戦車|駐車場、入る？|出前の装甲ではない', '「お届けです」の前に、平和条約がいる|呼び鈴を、砲身で押すな'],
+  cart: ['スーパーに返して|タイヤ、一つだけ暴れてる|特売の匂い', '百円玉、もどってきましたか|あの一輪だけ回るタイヤの音で、泣いた'],
+  danbo: ['雨、降るなよ|手作り感|改札、通れる？|発車しまーす', '工作の宿題で見た。先生が作ったやつだ|段ボールなのに、線路より速い'],
+  sanrin: ['ひざ、痛そう|三歳児に抜かれてる|本気でこぐな', '三歳の息子が「おなじ」と言いました。ちがうと言えなかった|ひざと、尊厳が心配'],
+  takeu: ['高い。物理的に|目線が二階|こけたら、ニュース', '二階の窓に、主の顔が来た。悲鳴と拍手が出た|竹馬クラブの者です。入部してください'],
+  hopin: ['酔う酔う酔う|はねるな|スープが天井へ', '画面が上下して、三回酔った。登録した|中身が、混ざって新メニューになっている'],
+  ichir: ['体幹、すごい|車輪が足りない|止まれないの？', '残り一輪は、どこに落としてきたんですか|サーカスから、返却の依頼が来ています'],
+  syatyo: ['社長！ 出前の社長！|会議室、抜け出した？|決裁して', 'わが社の社長椅子が、消えた日と同じ日の動画です|座っている姿だけは、年収一億'],
+  hams: ['回ってる回ってる|ひまわりの種、投げる|人間も回るのか', 'うちのハムスターが、先輩を見る目で見ていた|労働の本質が、映っていた'],
+  dacho: ['ダチョウ、前見てる？|速いけど、行き先は？|卵、産んだ？', 'ダチョウに手綱がなくて、人生にもなかった|途中で道を忘れた顔をした。二人とも'],
+  souji: ['道が、きれいになってる|充電台に帰るぞ|段差、弱そう', '通ったあとの街が、ピカピカで市長が泣いた|角のほこりだけ、残っていた'],
+  kotat: ['出たくない気持ちは分かる|足、ぬくそう|みかん、のせて', 'こたつは人をだめにする。だめなまま、走っている|天板にのせたお椀が、こぼれなかった。職人'],
+  jetsk: ['熱そう、お尻が|ブレーキ、ある？|若いな、足もとだけ', '孫に見せたら「やめさせて」と言われました|点火の音が、注文の音より大きい'],
+  gorufu: ['ファー！|接待の帰り？|十八番ホールへ、お届け', 'バンカーを避ける技術が、検問で生きている|上司より、いいスイングだった'],
+  buro: ['ふろに入ってる|背中、流そうか|湯かげん、どう？|服は？', '湯気で大事なところが隠れていて、放送できた|追いだきの音が、ジェット音だった'],
+  jutan: ['ホットのまま飛んでる|コンセント、どこ|弱にしろ', '飛ぶより、あたたかいことに感動した|猫が三匹、乗っていた。分かる'],
+  konba: ['収穫されるぞ|田んぼは反対だ|米から運ぶ気か', '農家です。使い方が、ちがいます。登録しました|通ったあとに、おにぎりができていた'],
+  syoberu: ['掘るな掘るな|工事の人、ふり返った|昼休み、とれてる？', '現場監督です。うちに来ませんか。屋根はありません|出前で使う機械では、ないと思います'],
+  hover: ['浮いてる|未来だ。乗ってる人以外は|靴、いらないのでは', '未来の乗り物で、のびたラーメンを運ぶな|地面から解放された。労働からは、されなかった'],
+  enban: ['連れていかれるのでは|運転席、だれ？|牛、乗ってない？', '中古の前の持ち主が、地球人じゃなかった|牛が一頭、降りそびれていた'],
+  kyorob: ['合体した？|出前に、五階建てはいらない|足もと、気をつけて', '変形に三分、配達に二分|子どもの夢が、丼を持っていた'],
+  tokko: ['音がうるさい。好き|総長、出前ですか|夜露に、よろしく', '旗に「配達中」と書いてあって、泣いた|母のチャリを、こうする気持ちは分かる'],
+  silcar: ['離陸した|座って飛んでる|おばあちゃん、返してって', '祖母が「やっと時代が来た」と言いました|老後に、希望が持てました'],
+  kenkya: ['足だけ残像|靴ひも、結べ|百メートル三秒', '走っているだけなのに、いちばん速い|陸上部です。顧問が、土下座に向かいました'],
+  tanmo: ['反物に、またがるな|洗濯物、飛んでるよ|柄、いいね', '母の着物と、同じ柄でした。目が合いました'],
+  hinoku: ['燃えてる燃えてる|消防です。どこですか|中身、熱々だね', '地獄からの直送で、あたたかいまま届いた|火の車が、家計の話じゃなかった'],
+  ryunos: ['竜だ。竜に乗ってる|昔話の始まりか|願い、叶えてもらえ', '竜の背中で、割り箸の数を確認するな|昔話の最後に「時給は同じでした」と出た'],
+  kameu: ['亀、送迎なんだ|竜宮、寄る？|いじめられてない？', '助けた覚えのない亀に、通勤してもらっている|箱を開けるな。どっちの箱も'],
+  owan: ['お椀だ。どっちが荷物？|箸でこいでる|みそ汁、入れたい', '器で、器を運ぶな|川を下るだけで、感動した'],
+  kuma: ['熊！ 熊だぞ！|熊のほうが前見てる|鈴、鳴らして', '熊が、横断歩道で止まった。主は、止まらなかった|登山の対策が、全部無駄になる動画'],
+  kabo: ['十二時までだぞ|カボチャ、煮える|馬、ネズミでは？', '十二時に、ただの配達員へもどった。最初からだった|煮物にする前に、返してあげて'],
+  momov: ['桃、転がすな|中に、だれかいる|どんぶらこ', '川上のおばあさんです。それ、うちの桃です'],
+  tukig: ['牛車だ。平安か|月まで、何分？|姫、乗ってる？', '平安貴族の速度で、令和の昼めしが来た|牛が、いちばん品がある'],
+  najo: ['その原付、足が多い|またがる場所が、動いた|見てると、鼻血が', '型番を調べたら、発売年が「まだ」と出ました|車検の人が、帰ってきません']
+};
+// 出来事。題名と、出てきた者の名前で当てる
+const CEV = [
+  [/口裂け女/, 'きれいです！（先手）|マスク、外さないで|べっこう飴、投げて', '「きれいですか」に、みんな敬語になっている|笑うと、画面からはみ出した'],
+  [/八尺様/, 'でかい|ぽ、って言った|画角に、入ってない', '背が高すぎて、ずっと胸元が映っていた|「ぽ」の一言に、字幕がついて泣いた'],
+  [/メリーさん/, 'いま、駅だって|うしろうしろ|着信、十件きてる', '「いま、あなたの後ろ」の後ろに、検問がいた|道に迷うメリーさん、初めて見た'],
+  [/花子さん/, '個室、あいてるよ|紙、届けてあげて|ノックは三回', '三番目の個室まで配達する、みつおを見直した'],
+  [/ターボばあちゃん/, '並ばれてる！|ばあちゃん、余裕の顔|高速は使わないんだ', 'ばあちゃんに抜かれて、敬老の気持ちが変わった|祖母に見せたら「遅い」と言いました'],
+  [/河童|きゅうり|キュウリ/, '皿、かわいてるよ|きゅうり、払った？|相撲は、ことわれ', '皿の水を、水筒で足してあげる所で泣いた|河童の川流れより、みつおの道まよい'],
+  [/ぬりかべ/, '通行止めだ|壁に、いいねした|どいてくれないかな', '壁に謝っている人、初めて見た|不動産屋です。いい壁です'],
+  [/雪女/, '寒い寒い|その人、息で凍るよ|かき氷、ください', '冷やし中華が、いちばん冷えた状態で届いた|夏だけ、家に来てほしい'],
+  [/画面から|画面の人/, '出てきた。どっちから？|充電、減ってない？|うちの画面も、ゆれてる', '見終わったら、うちの画面にも手形がついていた|七日後に見直すよう、予約が入っていた'],
+  [/座敷わらし/, '縁起いい！|追い出すなよ|かわいい。足、ない？', '見ただけで、くじが当たった。三百円|家に来てほしい。家賃も払う'],
+  [/きさらぎ駅|駅員/, 'その駅、路線図にない|降りるな|終電、まだある？', '帰りの電車で見ました。降りる駅が、出てきません|指さし確認で、主を消さないで'],
+  [/人面犬/, 'ほっといてやれ|その顔、部長に似てる|おすわり（敬語）', '顔が、うちの課長だった。声も'],
+  [/のっぺらぼう/, 'いい表情|目が合った……のか？|自撮り、加工いらず', '表情が読めないのに、怒っているのは分かった'],
+  [/一反木綿|洗濯ばさみ/, '洗濯物、飛んでる|しわ、のばして|乾いた？', 'うちの物干しにも、一人います'],
+  [/ろくろ首|大縄/, '首が、画面の外へ|肩こり、すごそう|曲がり角の先が見えてる', '首だけ先に、受け取りに来た。合理的'],
+  [/小豆/, 'しゃかしゃか聞こえる|いい音。眠れる|声、ちいさい', '小豆の音だけで、一時間の動画をください'],
+  [/天狗/, '鼻、長っ|うちわ、貸して|高い所から失礼します', '鼻で押したベルが、いちばん丁寧だった'],
+  [/件（くだん）|予言/, '明日の天気も聞いて|当たるやつだ|宝くじ、聞いて', '「この動画は伸びる」と予言されていた。少し外れた'],
+  [/吸血鬼/, 'にんにく、入ってる？|昼は頼まない客|鏡に、映ってない', 'にんにく抜きの備考の、理由が分かった'],
+  [/閻魔|舌を/, 'うそつくなよ|判決、出た？|舌、しまって', '「やっていません」と言った瞬間、画面が真っ赤になった|地獄の窓口が、市役所より早い'],
+  [/桃太郎|巨大な、?桃|鬼ヶ島|大鬼|鬼の団体/, 'むかしむかし、ある配信で|きびだんごで、雇われるな|鬼のほうが礼儀正しい|めでたしめでたし？', '絵本とちがう。でも、こっちが好き|鬼の言い分を、三十分聞きたい|きびだんご一個で命を張る、労働問題の話だった'],
+  [/浦島|竜宮|玉手箱|大亀/, '箱、開けるな！|開けるなって！|亀、また来た|帰ったら、三百年たってそう', '玉手箱のフタに、返品不可と書いてある|見終わったら、少し老けていた'],
+  [/かぐや姫|月から/, '月の人だ|荷物、多すぎ|求婚の列かと思った', '月まで配達圏内に、入っていた|竹の家賃を、知りたい'],
+  [/恩返し|鶴/, '見ないでって言われてるぞ|羽、足りてる？|内職だ', '見るなと言われたので、薄目で三回見ました'],
+  [/地蔵|六人/, '動いた。いま動いた|笠、足りてる？|拝んどこう', '地蔵にぶつかって、謝りながら拝むのは、新しい|お供えを、配達する側の人'],
+  [/一寸法師|針の/, 'どこ？|小さい。画面をふくところだった|足もと、気をつけて', '画面のゴミだと思って、こすってしまった。すまない'],
+  [/赤ずきん|オオカミ|おばあさん/, 'おばあさんが強い|オオカミが心配|逃げろ、オオカミ', '「どうしてそんなに強いの」と、オオカミが聞いていた|お見舞いに行く側が、逆だった'],
+  [/シンデレラ|ガラスの靴|お城|王子/, '靴、投げてる！|王子、よけて|十二時、門限早いな|物価の高い靴だ', 'そうはならんやろ。なっていた|ガラスの靴の在庫が、多すぎる|王子の反射神経に、王国の未来を見た'],
+  [/子ぶた|わらの家|れんが/, 'わらの家、走ってる|耐震、だいじょうぶ？|れんがを信じろ', '家が逃げる発想は、なかった|れんがの家の、ローンが気になる'],
+  [/うさぎ|ウサギ|速い、亀/, '亀、速っ|うさぎ、起きて|昔話、書きかえろ', '亀の努力の方向が、おかしい|うさぎを起こさない優しさに、泣いた'],
+  [/竜王/, '竜が、だしをとってる|竜王さんの店、うまいよ|スープに入るな', '竜王のだしは、うろこの味がするらしい|自分のだしに、自分でつかるな'],
+  [/大怪獣|怪獣/, 'でかすぎて、足しか映ってない|畑、上手だな|街をこわさない怪獣だ|田植え、手伝ってて泣く', '怪獣が耕した畑の米、買いました。うまいです|怪獣より、列を守らない主のほうが怖い'],
+  [/魔王|勇者/, '魔王、並んでてえらい|勇者、うしろだぞ|世界の半分より、大盛り', '世界は救われたが、昼めしは冷めた|魔王の割りこみ禁止の貼り紙で、笑った'],
+  [/総長|ヤンキー/, '気合い入ってる|ババアが強すぎる|総長、並び方きれい', 'ババアの弟子に、なりたい|けんかの途中で、限定メニューの話をするな'],
+  [/マグロ|釣りあげた/, '本物のマグロじゃん|大物だ！|さばける人、いる？', '高額案件だと思ったら、魚だった|市場の者です。いい値がつきます'],
+  [/蟹/, '身、つまってそう|鍋にしよう|親戚の話は、やめよう', '戦いのあと、だれも蟹を頼まなくなった'],
+  [/食通/, '星、もらえるの？|一口が長い|批評より先に、食べろ', '食通が最後に「おかわり」と言って、勝ちを確信した'],
+  [/雪男/, '毛並み、いい|暑くない？|足跡、でかい', '雪男のほうが、人間より厚着だった'],
+  [/ネッシー/, 'いた！ いたぞ！|浮き輪してる|世紀の大発見が、ついでに映った', '湖の研究を四十年しています。出前の動画に、負けました|浮き輪の時点で、全部どうでもよくなった'],
+  [/クジラ/, '空にいるのは、だめだろ|でかい。声が出た|願い事、しとこう', 'クジラを見つけた声が、一オクターブ高かった|人生で一度の光景を、信号待ちで見るな'],
+  [/UFO|宇宙人|牛を返し/, '返品対応、丁寧だな|牛、元気そう|撮影許可、取った？', '牛の感想を、聞きたい|宇宙人のほうが、列を守っていた'],
+  [/大名行列/, '頭が高い|対向車線、ふつうに来るな|控えて、控えて', '参勤交代に、早割はなさそう'],
+  [/シルバーカー/, 'おばあちゃん、飛んだ|改造費、年金から？|安全運転で頼む', '次の回が、待ちきれない。離陸するまで見届けたい'],
+  [/犬の、タクシー/, '運転手、いい子|おつりは骨で|乗りたい', '接客評価、星五つ。しっぽで分かる'],
+  [/こたつごと/, '一家で移動してる|入れてほしい|信号、守ってる', 'あの一家が、いちばん豊かに見えた'],
+  [/傘で飛んで/, 'おじさーん！|着地、できる？|どこの部署の人', 'おじさんの、無事の報告を待っています'],
+  [/忍者|殺し屋/, '忍べてない|いま、消えた……？ いた|見なかったことにする', '忍者が列に並ぶ理由を、忍べていなかった|殺し屋が、横入りだけはしなかった'],
+  [/ゾンビ/, '顔色、主と同じ|食べ歩き（物理）|走らないタイプだ、助かる', 'どっちがゾンビか、三回見直した'],
+  [/古代人|社会科見学/, '時代が、混んでる|石器、しまって|平成は、まだ先だぞ', '古代人が、二次元コードで迷っていた。分かる'],
+  [/悪の組織|社員旅行|慰安旅行/, '福利厚生、いいな|旅行あるだけ、うらやましい|戦闘員さん、おつかれ', '悪の組織のほうが、有給が取れている'],
+  [/小人/, '三十人いる|七人どころじゃない|踏むなよ', '一人ずつ番号を呼ぶ店員さんが、いちばん大変'],
+  [/金太郎|力士|相撲/, '道が、せまい|どすこい|はね返されてる', '一人で、三人前の幅だった'],
+  [/勝負|リレー/, 'バトン、それ人では？|どっち応援する？|実況ほしい', 'オリンピック種目に、してほしい'],
+  [/ヘリ/, 'ヘリ来た！|出前だぞ、出前！|航空ショー配信', 'ヘリの燃料代で、何杯食べられるんですか|空から見ても、主は遅刻していた'],
+  [/逮捕/, 'あっ|終わった|カツ丼、出る？|次回、獄中配信', 'カツ丼を、運ぶ側から食べる側へ|手錠が、似合ってしまっている|逮捕の瞬間が、いちばん画質がいい'],
+  [/手配が、星/, '星、増えたぞ|自慢するな|食べ物の星であってくれ', '評価の星と、手配の星の区別をつけてほしい'],
+  [/力つき|一体化|空へ発車|星になった/, '壊れた！|保険は？|歩いて行く気だ|主、生きてる？', '修理代の文字が、いちばん怖かった|乗り物に、線香をあげました'],
+  [/警察をまいた|追手/, 'まいた！|忍者より忍んでる|警察の人、見てたらごめん', '隠れ道の場所は、ぼかしてあげました。視聴者より'],
+  [/チップを|おすすめ案件|BADを|家がなかった|作りはじめ/, 'ひどい|心、折れた音がした|客、見てるか？|通報ボタン、どこ|主は悪くない。たぶん', 'これは、主が怒っていい|飲食店員です。すみません。うちです|「誤操作でした」で済むなら、検問はいらない'],
+  [/無傷で|早く届けた/, '職人だ|いまの、かっこよかった|明日、雨だな|早い。逆に心配', '仕事をしている主は、かっこいい。三秒だけ|早く着いたのに、客が風呂に入っていた'],
+  [/数珠/, 'まだ増えるの？|四つ同時は、無理だろ|脳汁、こぼれてる', '届け先を数えていたら、眠くなった|数珠つなぎの顔が、完全に仏だった'],
+  [/対向車|誤配/, '前から来た人に、渡すな|受け取った！？|それも配達のうち', '誤配された側です。おいしかったです'],
+  [/掌底|功夫|行列/, 'カンフーだ|並べばいいのに|店員さんが拍手してる|師匠は、だれ？', '出前に、流派があったとは|並ぶより、鍛えるほうを選んだ男'],
+  [/キャンセル品/, '全部いった！|もったいない（キャンセル品）|きれいな放物線', '怒りの形が、丼だった|食べ物に謝ってから、もう一回見ました'],
+  [/職務質問/, '身分証、出して|怪しいのは認める|おまわりさん、正しい', '職務質問の受け答えが、手なれすぎている'],
+  [/加勢|援護/, '現地勢、強い|おれも行きたかった|視聴者の民度が、武力', '視聴者参加型って、そういう意味なんだ'],
+  [/配達してみた/, 'その乗り物、許可いる？|駐輪場で、もめそう|次は何に乗る気だ', '乗り物の説明だけで、一本見たい|届いた側の、顔が見たかった'],
+  [/写りこんだ/, 'いま、すみっこに……|手、振ってた|出演料、いる？', 'すみっこの人のほうが、気になった'],
+  [/やらかし|踏切/, '踏切、守って|開かずの踏切、開いた！|拍手', '踏切が開いただけで、泣く大人たち'],
+  [/攻略|密着/, 'ついに玄関だ|呼び鈴の押し方が、プロ|部屋、遠すぎる', '玄関までの道のりが、いちばんの山場だった'],
+  [/店「/, '店、始めたの？|開店祝い、投げます|行ってみたい。怖いけど', '予約が、三百年先まで埋まっていた|店主の顔が、味に出ている']
+];
+// 幸せな光景（ライブの映りこみ）
+const CHAP = { bench: 'ベンチごと、映すな|飲み物一つに、ストロー二本……', tea: 'スコーンって、何段あるの|優雅さで、画面が割れそう', selfi: '飯、冷めるぞ|撮る前に食え', prop: '求婚中！？ 静かに通れ|「はい」って言った？|主、泣いてない？', bbq: '肉の音だけ、ください|友だちって、どこで買えますか', yoga: '呼吸で、負けた|主も、のびをしろ', nomad: 'パソコンの向こうの目、見た？|あの席、一杯で五時間', dogc: '犬のほうが、いい暮らし|来世は、あの犬で', wed: 'おめでとう（落ちます）|主、写真に入ったぞ', open: '屋根がないのは、主も同じ|髪、なびいてる。余裕だ', aiai: '傘、一本で足りるんだ……|主の傘は？|雨が、しみるね', sotu: 'まぶしい。未来が|主にも、あんな時代が', nyug: 'ランドセルが、大きい|親の目が、うるんでる', hana: '花見だ。だれも花を見てない|弁当、三段だ', renk: 'お土産、いっぱいだ|楽しかった顔で、歩くな', hanab: '浴衣、二つ並んでる|花火より、背中がつらい', umi: '焼けてる。心まで|砂、落として帰れ', pool: '庭に、プール……|水鉄砲、主にかけて', undo: '一等賞の旗、持ってる|お父さん、筋肉痛だな', hallo: '仮装？ 本物？|お菓子、もらえた？', naite: '内定、おめでとう……|スーツが、輝いてる', xmas: '手、つないでる|見るな主、前を見ろ|雪まで、味方してる', valen: '渡した！ 受けとった！|箱は小さい。中身は大きい', hatu: '家族で、初詣か|願い事、もうかなってる', yukig: '雪玉、主に当たれ|親子の笑い声、入った', kama: 'かまくら、間取りいいな|中、あったかそう', illum: '電気代の話を、してやろうか|電飾より、二人がまぶしい', nomi: '二軒目、行くんだ……|肩、組んでる', teiji: '定時退社！ 実在した|三人で帰るな', bonus: '封筒、厚い|顔が、もう旅行してる', nagag: '水たまり、楽しそう|長靴、いいな', runn: '朝から、健康だ|走ってるのに、無給だぞ。同じだ' };
+// どこにも当てはまらない時の、普段のひとこと
+const CGEN = {
+  no: '主の独り言、いただきました|字幕つけたい|配信タイトル、変えない？|この街、住みたい|皿洗いしながら聞いてる|母に「だれ？」と聞かれた|犬が、画面の箱をかいでる|内申に書けますか|うちの子が「しごと？」と言った|仕事中に、仕事を見てる|歩いたほうが早い道だ|猫、映った！|その標識、逆から読んだ？|ナビと、けんかしてる|見てるだけで、足が筋肉痛|ポイントカード、お持ちですか|老後の参考にします|なぜか、最後まで見てしまう|時々、名言言うよね|昼寝のおとも|「母」さん、毎回いるね|いまの看板、誤字だった|概要欄、空っぽで好き|隣の席の人も見てた|電車、乗りすごした|この人、前にうちに来た|星五つ、つけといた|まばたき、して|字、書いたの主？|小道具じゃなくて、本物の箱か|風の音が、強い|人の労働で飲む茶は、うまい',
+  hi: '画面、二度見した|いま、息するの忘れた|録画してた人、いる？|隣の部屋から壁を叩かれた|笑って、お茶ふいた|声が裏返った|撮れ高おばけ|台本だと言ってくれ|物理の先生、解説して|映画の予算でやれ|なんで無事なの|いまの十秒で、元とれた|鳥肌。寒さじゃない|友だちに送った|待ってた。これを待ってた|さっき落ちた人、かわいそう|今日いち|殿堂入り|もう、出前の話を忘れてた|職場で、立ち上がってしまった',
+  ha: '幸せが、画面を横切った|見なかったことにしよう|全員、下を向け|画面に、モザイクを|おれたちには、主がいる|主には、おれたちしかいない|今日はもう、寝ます|さっきの、消せない？|まぶしくて、目が痛い|親から電話が来た。偶然だよな',
+  st: '始まった。だれも頼んでないのに|通知、三回来た|お、生きてた|今日は、どこ走るの|待機してた。二秒|マイク、入ってるよ|近い近い、顔が近い|昼めし食べた？|きょうの顔色、五点|前回の続き？　前回とは？|こんにちは。母です|予告くらい、して',
+  ct: '背景の海、地図にない|コメントが、下から上に流れてる|視聴者、増えすぎ。人口より多い|さっきの人、足が多かった|いま、名前を呼ばれた。画面から|閉じたのに、続いてる|星の位置が、おかしい|字幕が、勝手に祈ってる|部屋の角が、一つ増えた|だれか、窓を叩いてる。九階|「おかえり」って、だれ宛て？|水道から、歌が聞こえる'
+};
+const CGV = {
+  hi: '社内の朝礼で流れました。経緯は、不明です|三回見て、三回とも同じところで茶をふいた|これを見て、チップを払うようになりました|「お気をつけて」と、画面に言ってしまった|倍速で見たら、ふつうの速さだった|字幕の誤字まで、面白い|投稿者の体力が、心配になる回|「配達員あるある」に、あるあるが一つもない|冒頭三秒で、上司に呼ばれた。無視した|サムネ詐欺じゃなかった。サムネより、ひどかった|うちの父が、弟子入りしたいと言っています|物理の授業で、先生が黙りました|食べながら見るな。注意書きがほしい|「この後、無事でした」のテロップをください|面白かった。通報はしていません。まだ|見終わったら、箸を二膳ください|孫と見ました。孫が、配達員をあきらめました|隣の家の人でした。朝、あいさつしてみます',
+  sc: '三十秒で寝た。内容は知らない|ただの道が、いちばんいい|旅行に行けない母が、毎日見ています|車窓より、人間くさい|赤ちゃんが泣きやみました。主の顔で、また泣きました|作業用のはずが、作業が止まった|この道の角の、猫が好き|風の音と、ため息のバランスがいい|会社の休憩室で、ずっと流れています|消灯後の病室で、いちばん明るい|信号の待ち時間まで、いとおしい|編集していないのが、分かる。それがいい|遠くの踏切の音で、子どものころを思い出した|再生速度、半分にして寝ています',
+  lo: 'まだ二桁の再生か。見つけてしまった|伸びる前に見た証拠を、置いておく|間違えて開いた。最後まで見た|手ぶれが、すごい。心もゆれた|こんな動画に、二分も使った。ありがとう|母です。ご飯、食べていますか',
+  ng: '途中で、五秒だけ寝ました|効果音が、うちの電子レンジと同じ|「ご視聴ありがとう」が、棒読み|後半、ずっと指が映ってる|サムネの字が、読めない|出前の動画なのに、飯が映っていない|期待していたのと、ちがう。良いほうに'
+};
+const CWAR = '有名になって変わったな|どこが？|顔|元からだ|元からか|元からだよ#その意見、古い|いつの話？|今朝|早起きだな|寝てない|寝ろ#運転が下手|じゃあ手本を|免許がない|じゃあ黙れ|自転車はある|補助輪は？#炎上しろ|なんで？|寒いから|こたつ入れ|ない|買え#運営の犬|犬はかわいい|それはそう|うちの子見る？|見る|今度な#低評価を押した|高評価を押した|取り消せ|そっちこそ|……同時にな|せーの#BGMがうるさい|風だが|風がうるさい|地球に言え|言った|返事は？#専門家だけど|何の？|言えない|無職では|専門家だ|無職の？#お前、サクラだろ|桜は春だけ|今は？|葉っぱ|じゃあ葉っぱだろ|はい葉っぱ#字が読めないのか|読める|読んでないだろ|読まずに読める|超能力か|はい#平日の昼間から|お前もな|有給だ|おれもだ|どこの会社？|隣の席だが#議論しよう|何を？|決めてない|決めてから来い|決めた|何？　……寝たか#上から目線やめろ|二階だから|一階に来い|寒い|そうか|そう#論点をずらすな|論点って？|……何だっけ|忘れたのか|お前もだろ|はい#全員だまされてる|だれに？|わからない|じゃあお前も|おれは気づいてる|何に？#三行で言え|腹が|減った|おい、おれの分を|言うな|すまん#証人を呼ぶ|どうぞ|母さん|母を呼ぶな|「あんた、ご飯」|行ってこい#みつおの時給、低すぎ|それは同意|え|うん|……仲間か？|ちがう#箱が赤いのが嫌|何色なら？|青|冷めそう|じゃあ緑|きゅうりか#目玉焼きは塩だろ|しょうゆ|話にならん|配信に関係は？|ない|ないのか#反論できないだろ|した|見えない|ブロックしてる？|してる|じゃあな#おれは大人だから引く|どうぞ|引いたぞ|まだいるよな|見てるだけだ|おかえり#コメント欄の質が落ちた|だれのせい？|お前|お前だろ|両方か|両方だな#やめたら？　配達|お前が言うな|頼んだ飯が来ない|客か|客だ|それは、すまん'.split('#').map(cL);
+const CWARX = [[() => seas() === 1, '暑い|それはそう|みつおのせいだ|太陽のせいだ|太陽も嫌いだ|夏向いてないな'], [() => seas() === 3, '寒いコメントだな|気温の話？|お前の話|おれは36度ある|平熱か|平熱だ'], [() => seas() === 0, '花粉はみつおのせい|杉のせい|杉をかばうのか|かばってない|目がかゆい|それは、つらい'], [() => seas() === 2, 'さんまは塩だろ|大根おろしは？|いる|じゃあ仲間だ|仲間じゃない|さんまは？　……うまい'], [sD(3, 18, 25), '聖夜に何してんの|お前は？|レスバ|おれも|……メリークリスマス|メリークリスマス'], [sD(3, 1, 5), '今年も嫌いだ|あけおめ|……あけおめ|ことよろ|ことよろしない|去年も言ってた'], [sK(2, 5), '雨なのに配信すんな|見てるだろ|雨で暇なんだよ|おれも|……止まないな|止まないね'], [sK(6), '雪で喜ぶな|喜んでない|雪だるま作っただろ|作った|見せろ|とけた'], [() => dow() === 0, '月曜から元気だな|元気じゃない|おれも|休む？|休めない|仲間だ'], [() => star() > 0, '犯罪者を応援するな|届けてるだけだ|追われてるが|人気者なんだ|警察にな|そう、警察に']];
+// 名前
+const CNM = '残業中の人|弁当は三つ目|二度寝の達人|米農家|駅前の歯科医|終点で起きた人|貯金ゼロ|塾の帰り|体育教師|屋上の人|元・新人王|ポテト係|夫（三人目）|在宅の民|目覚まし係|係長|係長の妻|町内会長|ゲーム休止中|無言の常連|隣の配達員|深爪|猫が代筆|受付の人|湯ざめ|大根おろし|右折が苦手|三軒目|見習い大工|通院帰り|二浪|本名です|回覧板|あとで寝る|早番|遅番|冷凍うどん|靴下かたほう|祖父のスマホ|充電3％|既読スルー|団地の五階|宿直|釣り人|管理人代理'.split('|'), CNX = [['花粉症', '新入社員', '場所取り係', '桜もち'], ['夏休み中', 'アイス二本目', '蚊に負けた', '麦茶'], ['新米待ち', '落ち葉係', '焼き芋屋', '読書中'], ['こたつの主', 'みかん', '霜やけ', '雪かき係']], CNC = ['ざばあ', '九階の窓', '██', '貝', 'まだ見ている', '第三の眼'];
+LVN.push(...CNM); LVNC.push(...CNC); LVW.push(...CWAR); for (const k in CGEN) LVC[k].push(...cL(CGEN[k])); COM.hi.push(...cL(CGV.hi).map(s => `「${s}」`)); COM.sc.push(...cL(CGV.sc).map(s => `「${s}」`)); COM.lo.push(...cL(CGV.lo).map(s => `「${s}」`)); COM.ng.push(...cL(CGV.ng).map(s => `「${s}」`));
+COM.ct.push(...'母に見せたら、知らない言葉で返事をした|再生回数が、海の深さと同じ数字で止まっている|保存した覚えがないのに、全部の端末に入っていた|コメントを書いたら、先に同じ文が書いてあった|祈るつもりはなかった。気づいたら、三時間たっていた|字幕が、うちの住所になっている|犬が、画面にひれ伏した|この動画の長さが、見るたびに一分のびている|投稿日が、来週になっています|「視聴者」の一人です。いま、玄関の前にいます。磯です'.split('|').map(s => `「${s}」`));
+for (const r of CTXC) { r[2] = cL(r[2]); r[3] = cL(r[3]); } for (const k in CVEH) CVEH[k] = CVEH[k].map(cL); for (const r of CEV) { r[1] = cL(r[1]); r[2] = cL(r[2]); } for (const k in CHAP) CHAP[k] = cL(CHAP[k]); for (const r of CWARX) r[1] = cL(r[1]);
+// 選ぶ: 最近の百五十行と同じものは出さない
+const CRC = [], cFill = s => s.replace(/\{(.)\}/g, (a, c) => ({ 車: V_().n, 街: ZONES[G.z || 0].n, 季: SEASON[seas()].n, 天: SKY_[SV.sky].n, 曜: DOW[dow()] + '曜', 日: SV.day })[c] || a);
+function cPick(L) { let c = L.filter(s => !CRC.includes(s) && okS(s)); if (!c.length) c = L; const s = pick(c); CRC.push(s); if (CRC.length > 150) CRC.shift(); return cFill(s); }
+const cVeh = i => { const v = V_(), q = CVEH[v.j || VEH.indexOf(v)]; return q ? q[i] : []; };
+const cNew = L => L.some(s => !CRC.includes(s) && okS(s));
+function cCtx(i) { const L = CTXC.filter(r => r[1]() && cNew(r[i])).map(r => [r[i], r[0]]), v = cVeh(i - 2); if (cNew(v)) L.push([v, 5]); return L; }
+const cTxt = (k, t) => { const r = k.startsWith('r_') || k.startsWith('kin_s') || k.startsWith('lvr_') ? RK[k.replace(/^(r_|kin_s|lvr_)/, '')] : null, g = k[0] === 'k' ? KING[k.slice(1)] : null; return (t || '') + (r ? r.n : '') + (g ? g.n : ''); };
+const cEv = (k, t, i) => { const x = cTxt(k, t), v = k.startsWith('vh_') ? cVeh(i - 1) : []; return CEV.filter(r => r[0].test(x)).flatMap(r => r[i]).concat(v); };
+// ライブの一行。k: st 始め / no ふだん / hi 見どころ / ha 幸せ / ct 名状しがたい。E: その出来事だけの候補
+function cLive(k, E) {
+  if (E && cNew(E) && Math.random() < (k === 'ct' ? .4 : .75)) return cPick(E);
+  if (k === 'no' && Math.random() < .68 || k === 'st' && Math.random() < .35) { const L = cCtx(2); if (L.length) return cPick(pick2(L)); } return cPick(LVC[k]);
+}
+const cNam = k => k === 'ct' ? pick(LVNC) : Math.random() < .14 ? pick(CNX[seas()]) : pick(LVN);
+// 動画の三つ: 中身に一つ、きょうの季節や天気に一つ、のこりは普段の声
+function cVid(kd, k, t, ct, hn) {
+  const o = [], add = L => { const c = L.filter(s => !o.includes(s)); if (c.length) { let s = cPick(c); if (s[0] !== '「') s = `「${s}」`; if (!o.includes(s)) o.push(s); } }, E = cEv(k, t, 2);
+  if (ct) { if (E.length) add(E); while (o.length < 3) add(COM.ct); return o; }
+  if (kd === 1 && E.length) add(E); const C = cCtx(3); if (C.length) add(pick2(C)); if (kd === 2) add(COM.sc);
+  if (hn && Math.random() < .6) add(COM.hap); else if (SV.sub < 200 && Math.random() < .5) add(COM.lo); else if (Math.random() < .3) add(COM.ng); let n = 0; while (o.length < 3 && n++ < 9) add(kd === 2 ? COM.sc : COM.hi); return o.slice(0, 3).sort(() => Math.random() - .5);
+}
+
+
 // ==== 70_ui.js
 // ───────── ui, three controls, boot ─────────
 const $ = (h, p = document.getElementById('ui')) => { const d = document.createElement('div'); d.innerHTML = h; const e = d.firstElementChild; p.appendChild(e); return e; };
@@ -5577,7 +5828,7 @@ function boot() {
   buildRoad(); buildPads(); railX(); buildRail(); initLife(); A.st = OPT.st; UI.init(); vol(); applyQ(); fit(); G.tod = pick([8.5, 17.4, 20.5]); sky(G.tod, 0, 0); { const z = pick([0, 1, 2]), c = PADS.filter(q => q.z === z); place(pick(c).s); } if (!standA()) { $('<button id="fsb" data-fs tabindex="-1" aria-label="全画面を切り替え"><svg viewBox="0 0 24 24"><path class="o" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="c" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button>').addEventListener('pointerdown', e => e.preventDefault()); $('<div id="fsh">全画面は、共有 →「ホーム画面に追加」から</div>'); }
 $('<div id="rot"><b>横向きで、どうぞ</b><span>配達は、横長の世界です</span>' + (canFs() ? '<button data-ls>全画面の横向きにする</button><small>変わらない時は、スマホを横に傾けてください</small>' : '<small>スマホを横に傾けてください。変わらない時は、画面の回転ロックを外してください</small>') + '</div>'); if (matchMedia('(pointer:coarse)').matches) setTc(1); UI.title(); UI.warn(); wake(); requestAnimationFrame(t => { last = t; frame(t); });
 }
-if (/[?&]dbg/.test(location.search)) { window.DM = { vEst, wind, bore, fld, kinO, KINS, KINH, KINN, knR, BUD, budOk, budUse, SPOT, SPO, SPS, TWI, TWD, spPlan, spDay, twGo, spStep, vstd, stdK, rtPrep, rtBest, rtStep, rtK, takeRoute, PA_: () => PA, curI, HLP, hlGo, hlBoss, hlStep, HLR, lvFoe, lvRoad, lvRs, lvWar, LVF, LVW, LVRM, lvSee, lvGo, lvHi, lvHap, lvCap, lvAuto, lvTip, lvCan, vmax_: () => vmax(), shot_: shot, post_: post, CTNG, hapN, hapM, hapShot, CTV, ctSay, cthu, ctS, CTX, CTB, CTC, ctBook, cthuWin, cthuEnd, ctOn, FAV, BAD_, DAYB, dayM, fxL, EFX, FXT, OMN, SPD, startDay_: startDay, fareU: v => fareU(v), effU, roll_, WPB: () => WP.bn, bigQ, est, RIDEC, vC, CLS, CLSN, ridOk, ridFree, ridScan, rideRec, kC, vD, rC, kingUp, serOk, KNG: KING, WPN, WP, WFX, VORD, rideOpen, attack, CR, wOn, restW, CBO, cboGo, VO_: VO, WMU, aidGo, aidStep, foes, addT_: addT, chase_: chase, star, crime, hpMax, fine, TITLE_, NEW, GOALS, goalDay, goalNight, goldSet, gold, unit, juP, juzu, juGet, juNo, juNext, ODD, ODS, RIA, RIAD, RIS, riaPut, riaStep, SEEK, seekBest, setTail, onCam, oddGo, oddStage, KING, MHP, MTIN, pickMob, mobT, mstart, sduel, pollPad, JMU, jzMu, jmB, kakusei, goStop, CTL, RT, yRail, railLow, xMode, nextX, get AHO() { return AHO; }, FIT, okS, voP, flat, LTX, IF_, slopeK, slopeMu, SLO,  gasDay, hillX, power, dead_, rur, hBase, FARS, farBuild, slope, climbK, when, landStep, PEAK, capF, ecoQ, applyQ, fit, draw, R, setTc, goFs, vmax, HEAT, heatAt, heatP, heatInit, heatW, heatR, hLv, JN, get PA() { return PA; }, wa, WW, loc, wet, ground, routes, here, padsFrom, AMB, turnSel, startPath, RAIL, zoneMix, aim, WHEN, RARE, FOLK, SHOPS, KUNE, rare, STOPE, GLY, inView, voR, SW, BW, chase, halt, nami, WAVES, BOSS, MOBS, MU, moods, murmur, mgo, senba, W3, fuel, shot, post, chan, fanP, gapS, snapNow, tailPay, hol, fever, yell, VO, STOPS, HAPS, TRAP, addT, happen, dif, endDay, SKY_, SEASON, strain, season, get SEA() { return SEA; }, segs, terrain, G, CAR, CAM, IN, R, A, TA, UI, OPT, LOG, RD, ENV, WX, TR, SG, PADS, TH, CR, ME, FLY, HK, VEH, HOUSE, SKILL, LUX, MEAL, night, digest, bestV, bills, worth, rate, save, recov, get SV() { return SV; }, set SV(v) { SV = v; }, attack, step, draw, fit, place, startDay, order, tickAll, at, zoneOf, phase, sh() { fit(); draw(); snapNow(); for (let i = 0; i < 4; i++) UI.tick(); return gl.getError(); } }; window.DM_HOLD = /hold/.test(location.search); }
+if (/[?&]dbg/.test(location.search)) { window.DM = { CTXC, CEV, CVEH, CHAP, CWARX, LVC, LVN, COM, cVid, cLive, cCtx, cEv, cFill, vEst, wind, bore, fld, kinO, KINS, KINH, KINN, knR, BUD, budOk, budUse, SPOT, SPO, SPS, TWI, TWD, spPlan, spDay, twGo, spStep, vstd, stdK, rtPrep, rtBest, rtStep, rtK, takeRoute, PA_: () => PA, curI, HLP, hlGo, hlBoss, hlStep, HLR, lvFoe, lvRoad, lvRs, lvWar, LVF, LVW, LVRM, lvSee, lvGo, lvHi, lvHap, lvCap, lvAuto, lvTip, lvCan, vmax_: () => vmax(), shot_: shot, post_: post, CTNG, hapN, hapM, hapShot, CTV, ctSay, cthu, ctS, CTX, CTB, CTC, ctBook, cthuWin, cthuEnd, ctOn, FAV, BAD_, DAYB, dayM, fxL, EFX, FXT, OMN, SPD, startDay_: startDay, fareU: v => fareU(v), effU, roll_, WPB: () => WP.bn, bigQ, est, RIDEC, vC, CLS, CLSN, ridOk, ridFree, ridScan, rideRec, kC, vD, rC, kingUp, serOk, KNG: KING, WPN, WP, WFX, VORD, rideOpen, attack, CR, wOn, restW, CBO, cboGo, VO_: VO, WMU, aidGo, aidStep, foes, addT_: addT, chase_: chase, star, crime, hpMax, fine, TITLE_, NEW, GOALS, goalDay, goalNight, goldSet, gold, unit, juP, juzu, juGet, juNo, juNext, ODD, ODS, RIA, RIAD, RIS, riaPut, riaStep, SEEK, seekBest, setTail, onCam, oddGo, oddStage, KING, MHP, MTIN, pickMob, mobT, mstart, sduel, pollPad, JMU, jzMu, jmB, kakusei, goStop, CTL, RT, yRail, railLow, xMode, nextX, get AHO() { return AHO; }, FIT, okS, voP, flat, LTX, IF_, slopeK, slopeMu, SLO,  gasDay, hillX, power, dead_, rur, hBase, FARS, farBuild, slope, climbK, when, landStep, PEAK, capF, ecoQ, applyQ, fit, draw, R, setTc, goFs, vmax, HEAT, heatAt, heatP, heatInit, heatW, heatR, hLv, JN, get PA() { return PA; }, wa, WW, loc, wet, ground, routes, here, padsFrom, AMB, turnSel, startPath, RAIL, zoneMix, aim, WHEN, RARE, FOLK, SHOPS, KUNE, rare, STOPE, GLY, inView, voR, SW, BW, chase, halt, nami, WAVES, BOSS, MOBS, MU, moods, murmur, mgo, senba, W3, fuel, shot, post, chan, fanP, gapS, snapNow, tailPay, hol, fever, yell, VO, STOPS, HAPS, TRAP, addT, happen, dif, endDay, SKY_, SEASON, strain, season, get SEA() { return SEA; }, segs, terrain, G, CAR, CAM, IN, R, A, TA, UI, OPT, LOG, RD, ENV, WX, TR, SG, PADS, TH, CR, ME, FLY, HK, VEH, HOUSE, SKILL, LUX, MEAL, night, digest, bestV, bills, worth, rate, save, recov, get SV() { return SV; }, set SV(v) { SV = v; }, attack, step, draw, fit, place, startDay, order, tickAll, at, zoneOf, phase, sh() { fit(); draw(); snapNow(); for (let i = 0; i < 4; i++) UI.tick(); return gl.getError(); } }; window.DM_HOLD = /hold/.test(location.search); }
 boot();
 
 })();</script></body></html>
