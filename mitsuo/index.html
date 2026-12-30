@@ -3642,9 +3642,9 @@ function copStep(dt) {
   const J = G.J, nx = G.evt.some(q => q.k === 'gate' && !q.on && !q.wk && q.s - CAR.s < 520);
   if (nx || G.boss || cboOn() || TH.some(copA)) { G.cpT = Math.max(G.cpT, 7); return; }
   if ((G.cpT -= dt) > 0) return; G.cpT = COPG[s] * rnd(.85, 1.25);
-  const gn = (J.gn || 0) + (J.rt && G.ph === 'run' ? J.gate || 0 : 0), gOk = rem > 470 && !(rtK('nuk') && lv('way') > 3) && gn < (s > 4 ? 2 : 1), hOk = s > 3 && !J.hn, r = Math.random();
+  const gOk = rem > 470 && !(rtK('nuk') && lv('way') > 3) && !(rtK('kin') && (J.gn || 0) + (J.rt.gate || 0) + (J.rt.wk || 0) >= (s > 4 ? 3 : 2)), r = Math.random();
   if (gOk && r < [0, .2, .3, .3, .28, .3][s]) { G.evt.push({ s: CAR.s + 340, k: 'gate' }); J.gn = (J.gn || 0) + 1; return; }
-  if (hOk && r > .7) { J.hn = 1; NB = TH.length; const H = Math.round((34 + s * 5) * copX(s)); addT('heli', CAR.s + 90, 9, { fc: 1, rel: 90, td: 0, h: 22, cd: 3.4, hp: H, mh: H }); ann('攻撃ヘリだ！ 出前に、攻撃ヘリ！', () => { G.yl = G.yf = 0; yell('heliV', 1); shot('heli', 34, '出前に、攻撃ヘリが来た'); }); return; }
+  if (s > 3 && r > .7) { NB = TH.length; const H = Math.round((34 + s * 5) * copX(s)); addT('heli', CAR.s + 90, 9, { fc: 1, rel: 90, td: 0, h: 22, cd: 3.4, hp: H, mh: H }); ann('攻撃ヘリだ！ 出前に、攻撃ヘリ！', () => { G.yl = G.yf = 0; yell('heliV', 1); shot('heli', 34, '出前に、攻撃ヘリが来た'); }); return; }
   for (let i = 0, n = s > 3 || s > 2 && Math.random() < .5 ? 2 : 1; i < n; i++) { const k = s > 3 && (i === 0 || s > 4) ? 'swat' : Math.random() < .3 ? 'shiro' : 'pat', m = i % 2 ? 2.5 : -2.6, H = Math.round((KD_[k].hp + s * (k === 'swat' ? 6 : 4)) * copX(s)); NB = TH.length; addT(k, CAR.s - 42 - i * 8, m, { rel: -42 - i * 8, tr: 8, td: m, hp: H, mh: H, c: [.95, .95, .95] }); if (!i) ann(k === 'swat' ? '特殊部隊の車両が、後ろから来る！' : k === 'shiro' ? '後ろに、白バイ！ 目を合わせるな！' : '後ろから、パトカー！', () => SND.siren()); }
 }
 const copN = () => TH.filter(t => (t.k === 'pat' || t.k === 'swat' || t.k === 'shiro' && t.bk) && !t.dead).length;
